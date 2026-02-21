@@ -4,7 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Web application converting 9 Wilpat Inc. rotodynamics Excel spreadsheets into a full-stack app. Built in phases — each phase adds one calculation module reusing the shared architecture.
+Web application converting Wilpat Inc. rotodynamics Excel spreadsheets into a full-stack app. Built in phases — each phase adds one calculation module reusing the shared architecture.
+
+**Implemented modules:**
+1. Vibration Vector Conversion (Hz/CPM domain, displacement/velocity/acceleration)
+2. Balancing 1 to 3 Planes (single/two/three-plane rotor balancing with polar vector math)
+3. Coupling Draw-Torque & Thrust Load (shrink pressure/torque, tapered coupling draw, thrust bearing loading)
 
 ## Commands
 
@@ -13,8 +18,8 @@ Web application converting 9 Wilpat Inc. rotodynamics Excel spreadsheets into a 
 pip install -r requirements.txt
 uvicorn app.main:app --reload          # Dev server on :8000
 pytest tests/                          # All tests
-pytest tests/test_vibration_vector.py  # Single module tests
-pytest tests/test_vibration_vector.py::TestCalculateEnglishHz::test_velocity  # Single test
+pytest tests/test_balancing.py         # Single module tests
+pytest tests/test_balancing.py::TestSinglePlaneEnglish::test_sensitivity_nonzero  # Single test
 ```
 
 ### Frontend (from `frontend/`)
@@ -27,29 +32,51 @@ npm run lint      # ESLint
 
 ## Architecture
 
-**Backend**: FastAPI with modular structure. Each rotodynamics module lives in `app/modules/<module_name>/` with four files:
-- `constants.py` — conversion constants keyed by `(unit_system, freq_unit)` tuple
+### Backend
+
+FastAPI with modular structure. Each module lives in `app/modules/<name>/` with four files:
+- `constants.py` — unit-specific constants (conversion factors, force constants)
 - `models.py` — Pydantic request/response schemas
-- `engine.py` — pure calculation functions + `calculate()` orchestrator
+- `engine.py` — pure calculation functions + orchestrator(s)
 - `router.py` — thin FastAPI endpoint(s) that call the engine
 
-Routers are registered in `app/main.py` under `/api/v1/`. CORS origins in `app/config.py`.
+Some modules add extra files when needed (e.g., `vector_math.py` for shared polar arithmetic in balancing).
 
-**Frontend**: React 19 + TypeScript + Vite + Tailwind CSS v4 (via `@tailwindcss/vite` plugin). Vite proxies `/api` to `localhost:8000` so the frontend calls the backend transparently during development.
+Routers are registered in `app/main.py` under `/api/v1/<module>`. CORS origins in `app/config.py`.
 
-Calculations run **client-side** in `lib/vibrationEngine.ts` (mirror of the Python engine) for instant UI response. The backend serves as source of truth for validation and future batch/report features.
+### Frontend
 
-**Dual unit system**: Every module supports English and Metric units. `UnitSystemContext` provides a global toggle persisted in localStorage. Constants dictionaries are keyed by `(unit_system, freq_unit)` — always select constants using this tuple pattern.
+React 19 + TypeScript + Vite + Tailwind CSS v4 (via `@tailwindcss/vite` plugin). Vite proxies `/api` to `localhost:8000`.
+
+Calculations run **client-side** in `lib/<name>Engine.ts` (TypeScript mirror of the Python engine) for instant UI response. The backend serves as source of truth for validation.
+
+Shared UI components in `components/common/`: `InputField` (yellow-bordered inputs), `ResultField` (orange-bordered result displays), `FormulaTooltip`.
+
+### Dual Unit System
+
+Every module supports English and Metric. `UnitSystemContext` provides a global toggle persisted in localStorage. The `Header` component renders the toggle; all calculation components read from the context.
 
 ## Adding a New Module
 
-1. Backend: create `app/modules/<name>/` with `constants.py`, `models.py`, `engine.py`, `router.py`; register router in `main.py`
-2. Frontend: create `components/<name>/` page component; mirror engine in `lib/<name>Engine.ts`; add route in `App.tsx` and nav entry in `Sidebar.tsx`
-3. Tests: validate against source Excel values using `pytest.approx` with relative tolerance
+### Backend
+1. Create `app/modules/<name>/` with `constants.py`, `models.py`, `engine.py`, `router.py`
+2. Register router in `main.py`: `app.include_router(router, prefix="/api/v1/<name>", tags=["<name>"])`
+3. Add tests in `tests/test_<name>.py`
+
+### Frontend
+1. Create `components/<name>/` with page component(s)
+2. Mirror the Python engine in `lib/<name>Engine.ts`
+3. Add TypeScript interfaces in `types/<name>.ts`
+4. Three wiring points:
+   - `App.tsx` — add `<Route path="/<name>" element={<Page />} />`
+   - `Sidebar.tsx` — add entry to `modules` array
+   - `AppLayout.tsx` — add entry to `PAGE_TITLES` record
 
 ## Key Patterns
 
-- **Engine functions are pure**: no side effects, no I/O. All conversion functions take `(freq, amplitude, constant)` and return a float. This makes them directly testable and mirrorable in TypeScript.
-- **Phase wrapping**: phase angles wrap within [0°, 360°) using conditional add/subtract — not modular arithmetic. The wrapping logic must match the Excel spreadsheet behavior exactly.
-- **Test values come from Excel**: all test assertions use `pytest.approx` with relative tolerance. When adding new modules, always validate against the source Excel.
-- **Alternate units**: every conversion result includes both primary and alternate unit values (English↔Metric), using `UNIT_FACTORS` for simple multiplication/division.
+- **Engine functions are pure**: no side effects, no I/O. Directly testable and mirrorable in TypeScript.
+- **Test values come from Excel**: all test assertions use `pytest.approx` with relative tolerance (`rel=1e-3`). Always validate against the source Excel.
+- **Polar vector math gotcha**: `atan2` can return ~360.0 instead of 0.0 for angles near zero due to floating point. Tests should use `a % 360 == approx(0.0)` instead of `a == approx(0.0)`.
+- **TypeScript type safety**: avoid `as Record<string, T>` casts on typed interfaces — use explicit field access instead.
+- **Balancing variants**: two-plane variants A/B/C differ only in C-matrix computation; the sensitivity matrix, Cramer's rule, and force logic are identical after that step.
+- **Force constants**: English = 4000, Metric = 29900. Formula: `Force = W_grams * R * (RPM / K)^2`.

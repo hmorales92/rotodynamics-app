@@ -2,7 +2,8 @@ import { NavLink } from "react-router-dom";
 
 const modules = [
   { path: "/vibration-vector", label: "Vibration Vector" },
-  // Future modules will be added here
+  { path: "/balancing", label: "Balancing" },
+  { path: "/coupling", label: "Coupling & Thrust" },
 ];
 
 export default function Sidebar() {
