@@ -208,3 +208,50 @@ def test_result_angles_never_360():
     ))
     for v in (r.unbalance, r.weight_add, r.sensitivity, r.initial_compensated):
         assert 0.0 <= v.angle < 360.0
+
+
+# ---------------------------------------------------------------------------
+# Trial weight left installed, and weight splitting
+# ---------------------------------------------------------------------------
+
+def test_keep_trial_weight_adds_only_the_difference():
+    w = cx(10.0, 0.0)
+    a = S1 * U1
+    b = a + S1 * w
+    zero = PolarVector(magnitude=0.0, angle=0.0)
+    r = calculate_single_plane(SinglePlaneInput(
+        unit_system="english", speed_rpm=3600, radius=6.0, rotor_weight=500.0,
+        slow_roll=zero, initial_vibration=pv(a), vibration_with_cal=pv(b),
+        cal_weight=10.0, cal_weight_angle=0.0,
+    ))
+    # trial + extra = full correction  ->  extra = -U - W
+    assert_close(to_cx(r.weight_add_keep_trial), -U1 - w, abs(U1))
+
+
+@pytest.mark.parametrize("magnitude,angle,holes,first", [
+    (10.0, 50.0, 8, 0.0),
+    (7.5, 359.0, 6, 0.0),
+    (12.0, 15.0, 12, 20.0),   # angle before hole 1 -> wraps to last/first holes
+    (5.0, 90.0, 4, 0.0),      # exactly on a hole
+])
+def test_split_weight_vector_sum(magnitude, angle, holes, first):
+    from app.modules.balancing.engine import split_weight
+    from app.modules.balancing.models import SplitWeightInput
+
+    r = split_weight(SplitWeightInput(magnitude=magnitude, angle=angle,
+                                      num_holes=holes, first_hole_angle=first))
+    assert r.weight_1 >= 0 and r.weight_2 >= 0
+    total = cx(r.weight_1, r.hole_1_angle) + cx(r.weight_2, r.hole_2_angle)
+    assert_close(total, cx(magnitude, angle), magnitude)
+    assert r.hole_2 == r.hole_1 % holes + 1
+
+
+def test_split_weight_endpoint():
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    res = TestClient(app).post("/api/v1/balancing/split-weight", json={
+        "magnitude": 10.0, "angle": 50.0, "num_holes": 8, "first_hole_angle": 0.0})
+    assert res.status_code == 200
+    data = res.json()
+    assert (data["hole_1"], data["hole_2"]) == (2, 3)

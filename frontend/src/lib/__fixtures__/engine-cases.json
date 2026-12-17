@@ -19,12 +19,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3681,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -34,12 +34,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6102,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -61,12 +61,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 315.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3681,
      "phase": 225.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -76,12 +76,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 315.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6102,
      "phase": 225.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -103,12 +103,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3681,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -118,12 +118,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6102,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -145,12 +145,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 70.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3681,
      "phase": 340.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -160,12 +160,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 70.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6102,
      "phase": 340.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -187,12 +187,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3681,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -202,12 +202,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6102,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -229,12 +229,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 269.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3681,
      "phase": 179.5,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -244,12 +244,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 269.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6102,
      "phase": 179.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -271,12 +271,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -286,12 +286,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -313,12 +313,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 45.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 315.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -328,12 +328,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 45.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 315.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -355,12 +355,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -370,12 +370,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -397,12 +397,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 160.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 70.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -412,12 +412,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 160.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 70.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -439,12 +439,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -454,12 +454,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -481,12 +481,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 359.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 269.5,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -496,12 +496,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 359.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 269.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -523,12 +523,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5913,
@@ -538,12 +538,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -565,12 +565,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 135.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 45.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5913,
@@ -580,12 +580,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 135.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 45.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -607,12 +607,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5913,
@@ -622,12 +622,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -649,12 +649,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 250.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 160.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5913,
@@ -664,12 +664,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 250.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 160.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -691,12 +691,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5913,
@@ -706,12 +706,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -733,12 +733,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 89.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 359.5,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5913,
@@ -748,12 +748,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 89.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 359.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -775,12 +775,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3682,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -790,12 +790,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6103,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -817,12 +817,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 315.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3682,
      "phase": 225.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -832,12 +832,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 315.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6103,
      "phase": 225.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -859,12 +859,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3682,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -874,12 +874,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6103,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -901,12 +901,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 70.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3682,
      "phase": 340.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -916,12 +916,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 70.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6103,
      "phase": 340.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -943,12 +943,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3682,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -958,12 +958,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6103,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -985,12 +985,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 269.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3682,
      "phase": 179.5,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 50.8,
@@ -1000,12 +1000,12 @@
     "velocity_alt": {
      "amplitude": 9.5756,
      "phase": 269.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.6103,
      "phase": 179.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1027,12 +1027,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -1042,12 +1042,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1069,12 +1069,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 45.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 315.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -1084,12 +1084,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 45.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 315.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1111,12 +1111,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -1126,12 +1126,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1153,12 +1153,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 160.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 70.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -1168,12 +1168,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 160.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 70.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1195,12 +1195,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -1210,12 +1210,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1237,12 +1237,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 359.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 0.3418,
      "phase": 269.5,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 47.1629,
@@ -1252,12 +1252,12 @@
     "velocity_alt": {
      "amplitude": 8.89,
      "phase": 359.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 3.3519,
      "phase": 269.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1279,12 +1279,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5834,
@@ -1294,12 +1294,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1321,12 +1321,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 135.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 45.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5834,
@@ -1336,12 +1336,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 135.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 45.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1363,12 +1363,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5834,
@@ -1378,12 +1378,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1405,12 +1405,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 250.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 160.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5834,
@@ -1420,12 +1420,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 250.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 160.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1447,12 +1447,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5834,
@@ -1462,12 +1462,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1489,12 +1489,12 @@
     "velocity": {
      "amplitude": 1.2288,
      "phase": 89.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 359.5,
-     "unit": "G's"
+     "unit": "G's pk"
     },
     "displacement_alt": {
      "amplitude": 165.5834,
@@ -1504,12 +1504,12 @@
     "velocity_alt": {
      "amplitude": 31.2115,
      "phase": 89.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration_alt": {
      "amplitude": 11.7679,
      "phase": 359.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     }
    }
   },
@@ -1531,12 +1531,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -1546,12 +1546,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1573,12 +1573,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 315.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 225.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -1588,12 +1588,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 315.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 225.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1615,12 +1615,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -1630,12 +1630,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1657,12 +1657,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 70.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 340.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -1672,12 +1672,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 70.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 340.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1699,12 +1699,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -1714,12 +1714,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1741,12 +1741,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 269.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 179.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -1756,12 +1756,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 269.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 179.5,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1783,12 +1783,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -1798,12 +1798,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1825,12 +1825,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 45.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 315.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -1840,12 +1840,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 45.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 315.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1867,12 +1867,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -1882,12 +1882,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1909,12 +1909,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 160.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 70.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -1924,12 +1924,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 160.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 70.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1951,12 +1951,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -1966,12 +1966,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -1993,12 +1993,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 359.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 269.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -2008,12 +2008,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 359.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 269.5,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2035,12 +2035,12 @@
     "velocity": {
      "amplitude": 3.1832,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2050,12 +2050,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2077,12 +2077,12 @@
     "velocity": {
      "amplitude": 3.1832,
      "phase": 135.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 45.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2092,12 +2092,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 135.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 45.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2119,12 +2119,12 @@
     "velocity": {
      "amplitude": 3.1832,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2134,12 +2134,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2161,12 +2161,12 @@
     "velocity": {
      "amplitude": 3.1832,
      "phase": 250.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 160.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2176,12 +2176,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 250.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 160.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2203,12 +2203,12 @@
     "velocity": {
      "amplitude": 3.1832,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2218,12 +2218,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2245,12 +2245,12 @@
     "velocity": {
      "amplitude": 3.1832,
      "phase": 89.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 359.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2260,12 +2260,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 89.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 359.5,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2287,12 +2287,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -2302,12 +2302,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2329,12 +2329,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 315.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 225.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -2344,12 +2344,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 315.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 225.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2371,12 +2371,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -2386,12 +2386,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2413,12 +2413,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 70.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 340.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -2428,12 +2428,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 70.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 340.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2455,12 +2455,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -2470,12 +2470,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2497,12 +2497,12 @@
     "velocity": {
      "amplitude": 0.377,
      "phase": 269.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1421,
      "phase": 179.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0787,
@@ -2512,12 +2512,12 @@
     "velocity_alt": {
      "amplitude": 0.0148,
      "phase": 269.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0145,
      "phase": 179.5,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2539,12 +2539,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -2554,12 +2554,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2581,12 +2581,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 45.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 315.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -2596,12 +2596,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 45.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 315.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2623,12 +2623,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -2638,12 +2638,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2665,12 +2665,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 160.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 70.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -2680,12 +2680,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 160.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 70.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2707,12 +2707,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 270.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 180.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -2722,12 +2722,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 270.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 180.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2749,12 +2749,12 @@
     "velocity": {
      "amplitude": 0.35,
      "phase": 359.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 0.1319,
      "phase": 269.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.0731,
@@ -2764,12 +2764,12 @@
     "velocity_alt": {
      "amplitude": 0.0138,
      "phase": 359.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.0135,
      "phase": 269.5,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2791,12 +2791,12 @@
     "velocity": {
      "amplitude": 3.1831,
      "phase": 90.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 0.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2806,12 +2806,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 90.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 0.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2833,12 +2833,12 @@
     "velocity": {
      "amplitude": 3.1831,
      "phase": 135.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 45.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2848,12 +2848,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 135.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 45.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2875,12 +2875,12 @@
     "velocity": {
      "amplitude": 3.1831,
      "phase": 180.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 90.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2890,12 +2890,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 180.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 90.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2917,12 +2917,12 @@
     "velocity": {
      "amplitude": 3.1831,
      "phase": 250.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 160.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2932,12 +2932,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 250.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 160.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -2959,12 +2959,12 @@
     "velocity": {
      "amplitude": 3.1831,
      "phase": 0.0,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 270.0,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -2974,12 +2974,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 0.0,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 270.0,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   },
@@ -3001,12 +3001,12 @@
     "velocity": {
      "amplitude": 3.1831,
      "phase": 89.5,
-     "unit": "mm/s"
+     "unit": "mm/s pk"
     },
     "acceleration": {
      "amplitude": 1.2,
      "phase": 359.5,
-     "unit": "m/s²"
+     "unit": "m/s² pk"
     },
     "displacement_alt": {
      "amplitude": 0.6648,
@@ -3016,12 +3016,12 @@
     "velocity_alt": {
      "amplitude": 0.1253,
      "phase": 89.5,
-     "unit": "IPS"
+     "unit": "IPS pk"
     },
     "acceleration_alt": {
      "amplitude": 0.1224,
      "phase": 359.5,
-     "unit": "G's"
+     "unit": "G's pk"
     }
    }
   }
@@ -3079,7 +3079,11 @@
     },
     "force": 53.3815,
     "force_ratio": 0.1068,
-    "trial_effect_ratio": 0.9104
+    "trial_effect_ratio": 0.9104,
+    "weight_add_keep_trial": {
+     "magnitude": 16.6464,
+     "angle": 140.38
+    }
    }
   },
   {
@@ -3134,7 +3138,11 @@
     },
     "force": 5.7379,
     "force_ratio": 0.0191,
-    "trial_effect_ratio": 0.9529
+    "trial_effect_ratio": 0.9529,
+    "weight_add_keep_trial": {
+     "magnitude": 3.1484,
+     "angle": 309.54
+    }
    }
   },
   {
@@ -3189,7 +3197,11 @@
     },
     "force": 36.1449,
     "force_ratio": 0.1446,
-    "trial_effect_ratio": 1.0444
+    "trial_effect_ratio": 1.0444,
+    "weight_add_keep_trial": {
+     "magnitude": 40.8971,
+     "angle": 57.5
+    }
    }
   }
  ],
@@ -3316,7 +3328,15 @@
     "force_ratio_1": 0.0442,
     "force_2": 27.7678,
     "force_ratio_2": 0.0278,
-    "condition_index": 0.8918
+    "condition_index": 0.8918,
+    "weight_add_keep_trial_1": {
+     "magnitude": 15.1429,
+     "angle": 144.52
+    },
+    "weight_add_keep_trial_2": {
+     "magnitude": 12.1911,
+     "angle": 275.18
+    }
    }
   },
   {
@@ -3441,7 +3461,15 @@
     "force_ratio_1": 0.0513,
     "force_2": 27.7678,
     "force_ratio_2": 0.0278,
-    "condition_index": 0.6133
+    "condition_index": 0.6133,
+    "weight_add_keep_trial_1": {
+     "magnitude": 19.0125,
+     "angle": 157.05
+    },
+    "weight_add_keep_trial_2": {
+     "magnitude": 12.1911,
+     "angle": 275.18
+    }
    }
   },
   {
@@ -3566,7 +3594,15 @@
     "force_ratio_1": 0.0442,
     "force_2": 54.6963,
     "force_ratio_2": 0.0547,
-    "condition_index": 0.9331
+    "condition_index": 0.9331,
+    "weight_add_keep_trial_1": {
+     "magnitude": 15.1429,
+     "angle": 144.52
+    },
+    "weight_add_keep_trial_2": {
+     "magnitude": 15.21,
+     "angle": 247.05
+    }
    }
   },
   {
@@ -3691,7 +3727,15 @@
     "force_ratio_1": 0.0198,
     "force_2": 18.6359,
     "force_ratio_2": 0.0186,
-    "condition_index": 0.8575
+    "condition_index": 0.8575,
+    "weight_add_keep_trial_1": {
+     "magnitude": 15.1429,
+     "angle": 144.52
+    },
+    "weight_add_keep_trial_2": {
+     "magnitude": 18.2867,
+     "angle": 95.18
+    }
    }
   }
  ],
@@ -3850,7 +3894,19 @@
     "force_ratio_2": 0.0096,
     "force_3": 34.2191,
     "force_ratio_3": 0.0171,
-    "condition_index": 0.1477
+    "condition_index": 0.1477,
+    "weight_add_keep_trial_1": {
+     "magnitude": 16.6276,
+     "angle": 123.35
+    },
+    "weight_add_keep_trial_2": {
+     "magnitude": 10.3386,
+     "angle": 281.35
+    },
+    "weight_add_keep_trial_3": {
+     "magnitude": 20.439,
+     "angle": 226.52
+    }
    }
   },
   {
@@ -4007,7 +4063,85 @@
     "force_ratio_2": 0.0318,
     "force_3": 51.3216,
     "force_ratio_3": 0.057,
-    "condition_index": 0.7594
+    "condition_index": 0.7594,
+    "weight_add_keep_trial_1": {
+     "magnitude": 45.1087,
+     "angle": 157.91
+    },
+    "weight_add_keep_trial_2": {
+     "magnitude": 26.81,
+     "angle": 97.16
+    },
+    "weight_add_keep_trial_3": {
+     "magnitude": 59.9181,
+     "angle": 23.57
+    }
+   }
+  }
+ ],
+ "split_weight": [
+  {
+   "input": {
+    "magnitude": 10.0,
+    "angle": 50.0,
+    "num_holes": 8,
+    "first_hole_angle": 0.0
+   },
+   "output": {
+    "hole_1": 2,
+    "hole_1_angle": 45.0,
+    "weight_1": 9.0904,
+    "hole_2": 3,
+    "hole_2_angle": 90.0,
+    "weight_2": 1.2326
+   }
+  },
+  {
+   "input": {
+    "magnitude": 7.5,
+    "angle": 359.0,
+    "num_holes": 6,
+    "first_hole_angle": 0.0
+   },
+   "output": {
+    "hole_1": 6,
+    "hole_1_angle": 300.0,
+    "weight_1": 0.1511,
+    "hole_2": 1,
+    "hole_2_angle": 0.0,
+    "weight_2": 7.4233
+   }
+  },
+  {
+   "input": {
+    "magnitude": 12.0,
+    "angle": 15.0,
+    "num_holes": 12,
+    "first_hole_angle": 20.0
+   },
+   "output": {
+    "hole_1": 12,
+    "hole_1_angle": 350.0,
+    "weight_1": 2.0917,
+    "hole_2": 1,
+    "hole_2_angle": 20.0,
+    "weight_2": 10.1428
+   }
+  },
+  {
+   "input": {
+    "magnitude": 5.0,
+    "angle": 90.0,
+    "num_holes": 4,
+    "first_hole_angle": 0.0
+   },
+   "output": {
+    "hole_1": 2,
+    "hole_1_angle": 90.0,
+    "weight_1": 5.0,
+    "hole_2": 3,
+    "hole_2_angle": 180.0,
+    "weight_2": 0.0
    }
   }
  ],

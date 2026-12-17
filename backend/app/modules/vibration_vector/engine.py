@@ -56,8 +56,9 @@ def phase_sub_90(angle: float) -> float:
 # ---------------------------------------------------------------------------
 
 UNITS = {
-    "english": {"displacement": "Mils p-p", "velocity": "IPS", "acceleration": "G's"},
-    "metric": {"displacement": "µm p-p", "velocity": "mm/s", "acceleration": "m/s²"},
+    # Displacement is peak-to-peak; velocity and acceleration are peak (0-pk)
+    "english": {"displacement": "Mils p-p", "velocity": "IPS pk", "acceleration": "G's pk"},
+    "metric": {"displacement": "µm p-p", "velocity": "mm/s pk", "acceleration": "m/s² pk"},
 }
 
 # ---------------------------------------------------------------------------

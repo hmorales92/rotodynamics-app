@@ -5,6 +5,7 @@ import type {
   SinglePlaneResult,
   TwoPlaneResult,
   ThreePlaneResult,
+  SplitWeightResult,
 } from "../types/balancing";
 
 // ---------------------------------------------------------------------------
@@ -156,6 +157,7 @@ export function calculateSinglePlane(
     force: round4(f),
     force_ratio: round4(fr),
     trial_effect_ratio: acM > 1e-12 ? round4(cM / acM) : 0,
+    weight_add_keep_trial: pv(...polarSubtract(uM, waA, wM, wA)),
   };
 }
 
@@ -276,6 +278,8 @@ export function calculateTwoPlane(
     force_2: round4(f2),
     force_ratio_2: round4(rotorWeight > 0 ? f2 / rotorWeight : 0),
     condition_index: round4(conditionIndex([[s11M, s12M], [s21M, s22M]], lM)),
+    weight_add_keep_trial_1: pv(...polarSubtract(u1M, wa1A, w1M, w1A)),
+    weight_add_keep_trial_2: pv(...polarSubtract(u2M, wa2A, w2M, w2A)),
   };
 }
 
@@ -424,5 +428,41 @@ export function calculateThreePlane(
     force_2: round4(f2), force_ratio_2: round4(rotorWeight > 0 ? f2 / rotorWeight : 0),
     force_3: round4(f3), force_ratio_3: round4(rotorWeight > 0 ? f3 / rotorWeight : 0),
     condition_index: round4(conditionIndex([[s11M, s12M, s13M], [s21M, s22M, s23M], [s31M, s32M, s33M]], detM)),
+    weight_add_keep_trial_1: pv(...polarSubtract(u1M, oppositeAngle(u1A), w1M, w1A)),
+    weight_add_keep_trial_2: pv(...polarSubtract(u2M, oppositeAngle(u2A), w2M, w2A)),
+    weight_add_keep_trial_3: pv(...polarSubtract(u3M, oppositeAngle(u3A), w3M, w3A)),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Weight splitting
+// ---------------------------------------------------------------------------
+
+/**
+ * Split a correction weight between the two adjacent holes of N equally spaced
+ * holes. Hole 1 is at firstHoleAngle; holes are numbered toward increasing angle.
+ * w1 @ t1 + w2 @ t2 equals the correction weight (vector sum).
+ */
+export function splitWeight(
+  magnitude: number,
+  angle: number,
+  numHoles: number,
+  firstHoleAngle = 0,
+): SplitWeightResult | null {
+  if (!(magnitude > 0) || !Number.isInteger(numHoles) || numHoles < 3) return null;
+  const spacing = 360 / numHoles;
+  const rel = normalizeAngle(angle - firstHoleAngle);
+  const k = Math.floor(rel / spacing) % numHoles;
+  const frac = rel - k * spacing;
+  const s = Math.sin((spacing * Math.PI) / 180);
+  const w1 = (magnitude * Math.sin(((spacing - frac) * Math.PI) / 180)) / s;
+  const w2 = (magnitude * Math.sin((frac * Math.PI) / 180)) / s;
+  return {
+    hole_1: k + 1,
+    hole_1_angle: round2(normalizeAngle(firstHoleAngle + k * spacing)),
+    weight_1: round4(w1),
+    hole_2: ((k + 1) % numHoles) + 1,
+    hole_2_angle: round2(normalizeAngle(firstHoleAngle + (k + 1) * spacing)),
+    weight_2: round4(w2),
   };
 }

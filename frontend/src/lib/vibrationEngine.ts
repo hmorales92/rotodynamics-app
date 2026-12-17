@@ -15,9 +15,10 @@ const CONSTANTS: Record<string, { dv: number; da: number; va: number }> = {
 
 const UNIT_FACTORS = { length: 25.4, velocity: 25.4, accel: 9.8066 };
 
-const UNITS = {
-  english: { displacement: "Mils p-p", velocity: "IPS", acceleration: "G's" },
-  metric: { displacement: "µm p-p", velocity: "mm/s", acceleration: "m/s²" },
+export const UNITS = {
+  // Displacement is peak-to-peak; velocity and acceleration are peak (0-pk)
+  english: { displacement: "Mils p-p", velocity: "IPS pk", acceleration: "G's pk" },
+  metric: { displacement: "µm p-p", velocity: "mm/s pk", acceleration: "m/s² pk" },
 };
 
 // Amplitude conversions

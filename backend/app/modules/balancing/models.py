@@ -44,6 +44,8 @@ class SinglePlaneResult(BaseModel):
     force_ratio: float
     # |C| / |Ac|: how much the trial weight changed the (compensated) vibration
     trial_effect_ratio: float
+    # Correction to add if the trial weight stays installed: Wa - W
+    weight_add_keep_trial: PolarVector
 
 
 # ---------------------------------------------------------------------------
@@ -102,6 +104,9 @@ class TwoPlaneResult(BaseModel):
     force_ratio_2: float
     # Hadamard ratio |det S| / prod(row norms), 0..1 (near 0 = ill-conditioned)
     condition_index: float
+    # Correction to add if trial weight j stays installed: Wa_j - W_j
+    weight_add_keep_trial_1: PolarVector
+    weight_add_keep_trial_2: PolarVector
 
 
 # ---------------------------------------------------------------------------
@@ -170,3 +175,26 @@ class ThreePlaneResult(BaseModel):
     force_3: float
     force_ratio_3: float
     condition_index: float
+    weight_add_keep_trial_1: PolarVector
+    weight_add_keep_trial_2: PolarVector
+    weight_add_keep_trial_3: PolarVector
+
+
+# ---------------------------------------------------------------------------
+# Weight splitting
+# ---------------------------------------------------------------------------
+
+class SplitWeightInput(BaseModel):
+    magnitude: float = Field(gt=0)
+    angle: float = Field(ge=0, lt=360)
+    num_holes: int = Field(ge=3, le=360)
+    first_hole_angle: float = Field(default=0.0, ge=0, lt=360)
+
+
+class SplitWeightResult(BaseModel):
+    hole_1: int
+    hole_1_angle: float
+    weight_1: float
+    hole_2: int
+    hole_2_angle: float
+    weight_2: float

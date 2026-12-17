@@ -25,9 +25,11 @@ from app.modules.balancing.engine import (  # noqa: E402
     calculate_single_plane,
     calculate_three_plane,
     calculate_two_plane,
+    split_weight,
 )
 from app.modules.balancing.models import (  # noqa: E402
     SinglePlaneInput,
+    SplitWeightInput,
     ThreePlaneInput,
     TwoPlaneInput,
 )
@@ -131,6 +133,14 @@ THRUST = [
 ]
 
 
+SPLIT = [
+    dict(magnitude=10.0, angle=50.0, num_holes=8, first_hole_angle=0.0),
+    dict(magnitude=7.5, angle=359.0, num_holes=6, first_hole_angle=0.0),
+    dict(magnitude=12.0, angle=15.0, num_holes=12, first_hole_angle=20.0),
+    dict(magnitude=5.0, angle=90.0, num_holes=4, first_hole_angle=0.0),
+]
+
+
 def build() -> dict:
     def run(fn, model, inputs):
         return [{"input": inp, "output": fn(model(**inp)).model_dump()} for inp in inputs]
@@ -141,6 +151,7 @@ def build() -> dict:
         "single_plane": run(calculate_single_plane, SinglePlaneInput, SINGLE),
         "two_plane": run(calculate_two_plane, TwoPlaneInput, TWO),
         "three_plane": run(calculate_three_plane, ThreePlaneInput, THREE),
+        "split_weight": run(split_weight, SplitWeightInput, SPLIT),
         "coupling_torque": run(calculate_coupling_torque, CouplingTorqueInput, TORQUE),
         "coupling_draw": run(calculate_coupling_draw, CouplingDrawInput, DRAW),
         "thrust_loading": run(calculate_thrust_loading, ThrustLoadingInput, THRUST),

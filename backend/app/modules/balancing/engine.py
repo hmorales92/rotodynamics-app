@@ -1,6 +1,10 @@
+import math
+
 from app.modules.balancing.constants import FORCE_CONSTANTS
 from app.modules.balancing.models import (
     PolarVector,
+    SplitWeightInput,
+    SplitWeightResult,
     SinglePlaneInput,
     SinglePlaneResult,
     TwoPlaneInput,
@@ -97,6 +101,8 @@ def calculate_single_plane(inp: SinglePlaneInput) -> SinglePlaneResult:
         force=round(force, 4),
         force_ratio=round(force_ratio, 4),
         trial_effect_ratio=round(c_m / ac_m, 4) if ac_m > 1e-12 else 0.0,
+        # If the trial weight is left installed, only the difference is added
+        weight_add_keep_trial=_pv(*polar_subtract(wa_m, wa_a, w_mag, w_ang)),
     )
 
 
@@ -204,6 +210,8 @@ def calculate_two_plane(inp: TwoPlaneInput) -> TwoPlaneResult:
         force_2=round(force_2, 4),
         force_ratio_2=round(fr2, 4),
         condition_index=round(cond, 4),
+        weight_add_keep_trial_1=_pv(*polar_subtract(wa1_m, wa1_a, w1_m, w1_a)),
+        weight_add_keep_trial_2=_pv(*polar_subtract(wa2_m, wa2_a, w2_m, w2_a)),
     )
 
 
@@ -371,4 +379,39 @@ def calculate_three_plane(inp: ThreePlaneInput) -> ThreePlaneResult:
         force_3=round(force_3, 4),
         force_ratio_3=round(fr3, 4),
         condition_index=round(cond, 4),
+        weight_add_keep_trial_1=_pv(*polar_subtract(wa1_m, wa1_a, w1_m, w1_a)),
+        weight_add_keep_trial_2=_pv(*polar_subtract(wa2_m, wa2_a, w2_m, w2_a)),
+        weight_add_keep_trial_3=_pv(*polar_subtract(wa3_m, wa3_a, w3_m, w3_a)),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Weight splitting
+# ---------------------------------------------------------------------------
+
+def split_weight(inp: SplitWeightInput) -> SplitWeightResult:
+    """Split a correction weight between the two adjacent holes of N equally spaced holes.
+
+    Hole 1 is at ``first_hole_angle``; holes are numbered in the direction of
+    increasing angle. With holes at angles t1 < t < t2 (t2 - t1 = 360/N < 180):
+        w1 = W * sin(t2 - t) / sin(t2 - t1)
+        w2 = W * sin(t - t1) / sin(t2 - t1)
+    so that w1 @ t1 + w2 @ t2 = W @ t (vector sum).
+    """
+    spacing = 360.0 / inp.num_holes
+    rel = normalize_angle(inp.angle - inp.first_hole_angle)
+    k = int(rel // spacing) % inp.num_holes
+    frac = rel - k * spacing  # 0 <= frac < spacing
+    s = math.sin(math.radians(spacing))
+    w1 = inp.magnitude * math.sin(math.radians(spacing - frac)) / s
+    w2 = inp.magnitude * math.sin(math.radians(frac)) / s
+    h1 = k + 1
+    h2 = (k + 1) % inp.num_holes + 1
+    return SplitWeightResult(
+        hole_1=h1,
+        hole_1_angle=round(normalize_angle(inp.first_hole_angle + k * spacing), 2),
+        weight_1=round(w1, 4),
+        hole_2=h2,
+        hole_2_angle=round(normalize_angle(inp.first_hole_angle + (k + 1) * spacing), 2),
+        weight_2=round(w2, 4),
     )

@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import fixtures from "./__fixtures__/engine-cases.json";
 import { calculate as calculateVibration } from "./vibrationEngine";
-import { calculateSinglePlane, calculateTwoPlane, calculateThreePlane } from "./balancingEngine";
+import { calculateSinglePlane, calculateTwoPlane, calculateThreePlane, splitWeight } from "./balancingEngine";
 import { calculateCouplingDraw, calculateCouplingTorque, calculateThrustLoading } from "./couplingEngine";
 import type { FrequencyUnit, UnitSystem, VibrationSource } from "../types/vibration";
 import type { PolarVector, Variant } from "../types/balancing";
@@ -100,6 +100,14 @@ describe("balancing engine mirrors Python", () => {
         i.cal_weight_3, i.cal_weight_3_angle,
       );
       expectClose(r, output, "three");
+    });
+  });
+});
+
+describe("weight splitting mirrors Python", () => {
+  fixtures.split_weight.forEach(({ input: i, output }, n) => {
+    it(`split case ${n}`, () => {
+      expectClose(splitWeight(i.magnitude, i.angle, i.num_holes, i.first_hole_angle), output, "split");
     });
   });
 });
