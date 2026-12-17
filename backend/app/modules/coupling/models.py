@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 # ---------------------------------------------------------------------------
@@ -19,6 +19,12 @@ class CouplingTorqueInput(BaseModel):
     percent_contact: float = Field(gt=0, le=1)
     operating_speed: float = Field(gt=0)
     safety_factor: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _check_diameters(self):
+        if self.inner_diameter >= self.outer_diameter:
+            raise ValueError("inner_diameter (bore) must be smaller than outer_diameter (hub OD)")
+        return self
 
 
 class CouplingTorqueResult(BaseModel):
@@ -68,6 +74,12 @@ class ThrustLoadingInput(BaseModel):
     pad_arc_length: float = Field(gt=0)
     ram_diameter: float = Field(gt=0)
     desired_pad_loading: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _check_diameters(self):
+        if self.bearing_id >= self.bearing_od:
+            raise ValueError("bearing_id must be smaller than bearing_od")
+        return self
 
 
 class ThrustLoadingResult(BaseModel):

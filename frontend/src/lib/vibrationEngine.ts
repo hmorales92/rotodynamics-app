@@ -42,7 +42,8 @@ function accelToVel(freq: number, accel: number, kVa: number): number {
 
 // Phase wrapping
 function phaseAdd90(angle: number): number {
-  return angle <= 90 ? angle + 270 : angle - 90;
+  // "< 90" (not "<= 90") so that 90° maps to 0° instead of 360°
+  return angle < 90 ? angle + 270 : angle - 90;
 }
 function phaseAdd180(angle: number): number {
   return angle < 180 ? angle + 180 : angle - 180;

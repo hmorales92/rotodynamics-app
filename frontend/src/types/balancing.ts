@@ -32,6 +32,8 @@ export interface SinglePlaneResult {
   weight_add: PolarVector;
   force: number;
   force_ratio: number;
+  /** |C| / |Ac|: how much the trial weight changed the compensated vibration */
+  trial_effect_ratio: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -82,6 +84,8 @@ export interface TwoPlaneResult {
   force_ratio_1: number;
   force_2: number;
   force_ratio_2: number;
+  /** Hadamard ratio |det S| / prod(row norms), 0..1 (near 0 = ill-conditioned) */
+  condition_index: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -143,4 +147,5 @@ export interface ThreePlaneResult {
   force_ratio_2: number;
   force_3: number;
   force_ratio_3: number;
+  condition_index: number;
 }

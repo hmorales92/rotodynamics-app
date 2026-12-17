@@ -1,6 +1,12 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+
+def _nonzero_weight(v: float) -> float:
+    if v == 0:
+        raise ValueError("calibration weight must be non-zero (negative = removed weight)")
+    return v
 
 
 class PolarVector(BaseModel):
@@ -23,6 +29,8 @@ class SinglePlaneInput(BaseModel):
     cal_weight: float
     cal_weight_angle: float
 
+    _check_weight = field_validator("cal_weight")(_nonzero_weight)
+
 
 class SinglePlaneResult(BaseModel):
     initial_compensated: PolarVector
@@ -34,6 +42,8 @@ class SinglePlaneResult(BaseModel):
     weight_add: PolarVector
     force: float
     force_ratio: float
+    # |C| / |Ac|: how much the trial weight changed the (compensated) vibration
+    trial_effect_ratio: float
 
 
 # ---------------------------------------------------------------------------
@@ -59,6 +69,8 @@ class TwoPlaneInput(BaseModel):
     cal_weight_1_angle: float
     cal_weight_2: float
     cal_weight_2_angle: float
+
+    _check_weights = field_validator("cal_weight_1", "cal_weight_2")(_nonzero_weight)
 
 
 class TwoPlaneResult(BaseModel):
@@ -88,6 +100,8 @@ class TwoPlaneResult(BaseModel):
     force_ratio_1: float
     force_2: float
     force_ratio_2: float
+    # Hadamard ratio |det S| / prod(row norms), 0..1 (near 0 = ill-conditioned)
+    condition_index: float
 
 
 # ---------------------------------------------------------------------------
@@ -124,6 +138,8 @@ class ThreePlaneInput(BaseModel):
     cal_weight_3: float
     cal_weight_3_angle: float
 
+    _check_weights = field_validator("cal_weight_1", "cal_weight_2", "cal_weight_3")(_nonzero_weight)
+
 
 class ThreePlaneResult(BaseModel):
     # Compensated initial vibrations
@@ -153,3 +169,4 @@ class ThreePlaneResult(BaseModel):
     force_ratio_2: float
     force_3: float
     force_ratio_3: float
+    condition_index: float

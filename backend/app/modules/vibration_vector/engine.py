@@ -38,7 +38,8 @@ def accel_to_vel(freq: float, accel: float, k_va: float) -> float:
 
 def phase_add_90(angle: float) -> float:
     """Displacement → Velocity phase shift (+90° lead)."""
-    return angle + 270.0 if angle <= 90.0 else angle - 90.0
+    # "< 90" (not "<= 90") so that 90° maps to 0° instead of 360°
+    return angle + 270.0 if angle < 90.0 else angle - 90.0
 
 
 def phase_add_180(angle: float) -> float:
