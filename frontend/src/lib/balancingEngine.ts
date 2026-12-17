@@ -5,6 +5,7 @@ import type {
   SinglePlaneResult,
   TwoPlaneResult,
   ThreePlaneResult,
+  SplitWeightResult,
 } from "../types/balancing";
 
 // ---------------------------------------------------------------------------
@@ -85,7 +86,21 @@ function round2(n: number): number {
 }
 
 function pv(mag: number, angle: number): PolarVector {
-  return { magnitude: round4(mag), angle: round2(normalizeAngle(angle)) };
+  // Normalize again after rounding: 359.996 would otherwise round to 360.00
+  return { magnitude: round4(mag), angle: normalizeAngle(round2(normalizeAngle(angle))) };
+}
+
+/**
+ * Dimensionless independence index of the sensitivity matrix (Hadamard ratio):
+ * |det S| / product of row norms. 1 = fully independent planes/probes,
+ * near 0 = nearly singular system (small reading errors -> large weight changes).
+ */
+function conditionIndex(rowMagnitudes: number[][], detMag: number): number {
+  let normProduct = 1;
+  for (const row of rowMagnitudes) {
+    normProduct *= Math.sqrt(row.reduce((acc, m) => acc + m * m, 0));
+  }
+  return normProduct < 1e-12 ? 0 : detMag / normProduct;
 }
 
 function force(weightGrams: number, radius: number, rpm: number, k: number): number {
@@ -141,6 +156,8 @@ export function calculateSinglePlane(
     weight_add: pv(uM, waA),
     force: round4(f),
     force_ratio: round4(fr),
+    trial_effect_ratio: acM > 1e-12 ? round4(cM / acM) : 0,
+    weight_add_keep_trial: pv(...polarSubtract(uM, waA, wM, wA)),
   };
 }
 
@@ -260,6 +277,9 @@ export function calculateTwoPlane(
     force_ratio_1: round4(rotorWeight > 0 ? f1 / rotorWeight : 0),
     force_2: round4(f2),
     force_ratio_2: round4(rotorWeight > 0 ? f2 / rotorWeight : 0),
+    condition_index: round4(conditionIndex([[s11M, s12M], [s21M, s22M]], lM)),
+    weight_add_keep_trial_1: pv(...polarSubtract(u1M, wa1A, w1M, w1A)),
+    weight_add_keep_trial_2: pv(...polarSubtract(u2M, wa2A, w2M, w2A)),
   };
 }
 
@@ -364,9 +384,10 @@ export function calculateThreePlane(
   const [u1M, u1A] = polarDivide(num1M, num1A, detM, detA);
 
   // Cramer U2
-  const [n2c1M, n2c1A] = det2(a2M, a2A, a3M, a3A, s32M, s32A, s33M, s33A);
-  const [n2c2M, n2c2A] = det2(a1M, a1A, a3M, a3A, s31M, s31A, s33M, s33A);
-  const [n2c3M, n2c3A] = det2(a1M, a1A, a2M, a2A, s31M, s31A, s32M, s32A);
+  // | S11 A1c S13 ; S21 A2c S23 ; S31 A3c S33 | expanded along column 1
+  const [n2c1M, n2c1A] = det2(a2M, a2A, s23M, s23A, a3M, a3A, s33M, s33A);
+  const [n2c2M, n2c2A] = det2(a1M, a1A, s13M, s13A, a3M, a3A, s33M, s33A);
+  const [n2c3M, n2c3A] = det2(a1M, a1A, s13M, s13A, a2M, a2A, s23M, s23A);
 
   const [n2t1M, n2t1A] = polarMultiply(s11M, s11A, n2c1M, n2c1A);
   const [n2t2M, n2t2A] = polarMultiply(s21M, s21A, n2c2M, n2c2A);
@@ -378,8 +399,9 @@ export function calculateThreePlane(
 
   // Cramer U3
   const [n3c1M, n3c1A] = det2(s22M, s22A, a2M, a2A, s32M, s32A, a3M, a3A);
-  const [n3c2M, n3c2A] = det2(s21M, s21A, a1M, a1A, s31M, s31A, a3M, a3A);
-  const [n3c3M, n3c3A] = det2(s21M, s21A, a1M, a1A, s22M, s22A, a2M, a2A);
+  // | S11 S12 A1c ; S21 S22 A2c ; S31 S32 A3c | expanded along row 1
+  const [n3c2M, n3c2A] = det2(s21M, s21A, a2M, a2A, s31M, s31A, a3M, a3A);
+  const [n3c3M, n3c3A] = det2(s21M, s21A, s22M, s22A, s31M, s31A, s32M, s32A);
 
   const [n3t1M, n3t1A] = polarMultiply(s11M, s11A, n3c1M, n3c1A);
   const [n3t2M, n3t2A] = polarMultiply(s12M, s12A, n3c2M, n3c2A);
@@ -405,5 +427,42 @@ export function calculateThreePlane(
     force_1: round4(f1), force_ratio_1: round4(rotorWeight > 0 ? f1 / rotorWeight : 0),
     force_2: round4(f2), force_ratio_2: round4(rotorWeight > 0 ? f2 / rotorWeight : 0),
     force_3: round4(f3), force_ratio_3: round4(rotorWeight > 0 ? f3 / rotorWeight : 0),
+    condition_index: round4(conditionIndex([[s11M, s12M, s13M], [s21M, s22M, s23M], [s31M, s32M, s33M]], detM)),
+    weight_add_keep_trial_1: pv(...polarSubtract(u1M, oppositeAngle(u1A), w1M, w1A)),
+    weight_add_keep_trial_2: pv(...polarSubtract(u2M, oppositeAngle(u2A), w2M, w2A)),
+    weight_add_keep_trial_3: pv(...polarSubtract(u3M, oppositeAngle(u3A), w3M, w3A)),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Weight splitting
+// ---------------------------------------------------------------------------
+
+/**
+ * Split a correction weight between the two adjacent holes of N equally spaced
+ * holes. Hole 1 is at firstHoleAngle; holes are numbered toward increasing angle.
+ * w1 @ t1 + w2 @ t2 equals the correction weight (vector sum).
+ */
+export function splitWeight(
+  magnitude: number,
+  angle: number,
+  numHoles: number,
+  firstHoleAngle = 0,
+): SplitWeightResult | null {
+  if (!(magnitude > 0) || !Number.isInteger(numHoles) || numHoles < 3) return null;
+  const spacing = 360 / numHoles;
+  const rel = normalizeAngle(angle - firstHoleAngle);
+  const k = Math.floor(rel / spacing) % numHoles;
+  const frac = rel - k * spacing;
+  const s = Math.sin((spacing * Math.PI) / 180);
+  const w1 = (magnitude * Math.sin(((spacing - frac) * Math.PI) / 180)) / s;
+  const w2 = (magnitude * Math.sin((frac * Math.PI) / 180)) / s;
+  return {
+    hole_1: k + 1,
+    hole_1_angle: round2(normalizeAngle(firstHoleAngle + k * spacing)),
+    weight_1: round4(w1),
+    hole_2: ((k + 1) % numHoles) + 1,
+    hole_2_angle: round2(normalizeAngle(firstHoleAngle + (k + 1) * spacing)),
+    weight_2: round4(w2),
   };
 }

@@ -1,7 +1,7 @@
-import { useState } from "react";
 import CouplingTorqueCard from "./CouplingTorqueCard";
 import CouplingDrawCard from "./CouplingDrawCard";
 import ThrustLoadingCard from "./ThrustLoadingCard";
+import { usePersistentForm } from "../../hooks/usePersistentForm";
 
 type Tab = "torque" | "draw" | "thrust";
 
@@ -12,28 +12,28 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 export default function CouplingPage() {
-  const [activeTab, setActiveTab] = useState<Tab>("torque");
+  const { values, set } = usePersistentForm("coupling:tab", { tab: "torque" });
+  const activeTab = (TABS.some((t) => t.id === values.tab) ? values.tab : "torque") as Tab;
 
   return (
     <div className="max-w-4xl mx-auto">
-      {/* Tab bar */}
-      <div className="flex gap-1 mb-6 bg-gray-200 rounded-lg p-1 w-fit">
+      <div role="tablist" className="flex flex-wrap gap-1 mb-6 bg-gray-200 rounded-lg p-1 w-fit print:hidden">
         {TABS.map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            onClick={() => set("tab")(tab.id)}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              activeTab === tab.id
-                ? "bg-white text-gray-900 shadow-sm"
-                : "text-gray-600 hover:text-gray-900"
+              activeTab === tab.id ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"
             }`}
           >
             {tab.label}
           </button>
         ))}
       </div>
+      <h2 className="hidden print:block text-lg font-bold mb-2">{TABS.find((t) => t.id === activeTab)?.label}</h2>
 
-      {/* Active card */}
       {activeTab === "torque" && <CouplingTorqueCard />}
       {activeTab === "draw" && <CouplingDrawCard />}
       {activeTab === "thrust" && <ThrustLoadingCard />}

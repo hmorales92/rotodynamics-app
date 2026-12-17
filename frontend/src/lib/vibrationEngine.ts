@@ -15,9 +15,10 @@ const CONSTANTS: Record<string, { dv: number; da: number; va: number }> = {
 
 const UNIT_FACTORS = { length: 25.4, velocity: 25.4, accel: 9.8066 };
 
-const UNITS = {
-  english: { displacement: "Mils p-p", velocity: "IPS", acceleration: "G's" },
-  metric: { displacement: "µm p-p", velocity: "mm/s", acceleration: "m/s²" },
+export const UNITS = {
+  // Displacement is peak-to-peak; velocity and acceleration are peak (0-pk)
+  english: { displacement: "Mils p-p", velocity: "IPS pk", acceleration: "G's pk" },
+  metric: { displacement: "µm p-p", velocity: "mm/s pk", acceleration: "m/s² pk" },
 };
 
 // Amplitude conversions
@@ -42,7 +43,8 @@ function accelToVel(freq: number, accel: number, kVa: number): number {
 
 // Phase wrapping
 function phaseAdd90(angle: number): number {
-  return angle <= 90 ? angle + 270 : angle - 90;
+  // "< 90" (not "<= 90") so that 90° maps to 0° instead of 360°
+  return angle < 90 ? angle + 270 : angle - 90;
 }
 function phaseAdd180(angle: number): number {
   return angle < 180 ? angle + 180 : angle - 180;

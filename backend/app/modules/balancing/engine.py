@@ -1,6 +1,10 @@
+import math
+
 from app.modules.balancing.constants import FORCE_CONSTANTS
 from app.modules.balancing.models import (
     PolarVector,
+    SplitWeightInput,
+    SplitWeightResult,
     SinglePlaneInput,
     SinglePlaneResult,
     TwoPlaneInput,
@@ -21,7 +25,23 @@ from app.modules.balancing.vector_math import (
 
 def _pv(mag: float, angle: float) -> PolarVector:
     """Build a PolarVector, normalizing angle to [0, 360)."""
-    return PolarVector(magnitude=round(mag, 4), angle=round(normalize_angle(angle), 2))
+    # Normalize again after rounding: 359.996 would otherwise round to 360.0
+    return PolarVector(magnitude=round(mag, 4), angle=normalize_angle(round(normalize_angle(angle), 2)))
+
+
+def _condition_index(rows: list[list[tuple[float, float]]], det_m: float) -> float:
+    """Dimensionless independence index of the sensitivity matrix (Hadamard ratio).
+
+    |det(S)| / prod(row norms). 1.0 = planes/probes fully independent,
+    values near 0 = nearly singular (ill-conditioned) system, where small
+    reading errors produce large changes in the correction weights.
+    """
+    norm_product = 1.0
+    for row in rows:
+        norm_product *= sum(m**2 for m, _ in row) ** 0.5
+    if norm_product < 1e-12:
+        return 0.0
+    return det_m / norm_product
 
 
 def _force(weight_grams: float, radius: float, rpm: float, k: int) -> float:
@@ -80,6 +100,9 @@ def calculate_single_plane(inp: SinglePlaneInput) -> SinglePlaneResult:
         weight_add=_pv(wa_m, wa_a),
         force=round(force, 4),
         force_ratio=round(force_ratio, 4),
+        trial_effect_ratio=round(c_m / ac_m, 4) if ac_m > 1e-12 else 0.0,
+        # If the trial weight is left installed, only the difference is added
+        weight_add_keep_trial=_pv(*polar_subtract(wa_m, wa_a, w_mag, w_ang)),
     )
 
 
@@ -136,6 +159,7 @@ def calculate_two_plane(inp: TwoPlaneInput) -> TwoPlaneResult:
     p1_m, p1_a = polar_multiply(s11_m, s11_a, s22_m, s22_a)
     p2_m, p2_a = polar_multiply(s12_m, s12_a, s21_m, s21_a)
     l_m, l_a = polar_subtract(p1_m, p1_a, p2_m, p2_a)
+    cond = _condition_index([[(s11_m, s11_a), (s12_m, s12_a)], [(s21_m, s21_a), (s22_m, s22_a)]], l_m)
 
     # X coefficients: Xij = Sij / L
     x11_m, x11_a = polar_divide(s11_m, s11_a, l_m, l_a)
@@ -185,6 +209,9 @@ def calculate_two_plane(inp: TwoPlaneInput) -> TwoPlaneResult:
         force_ratio_1=round(fr1, 4),
         force_2=round(force_2, 4),
         force_ratio_2=round(fr2, 4),
+        condition_index=round(cond, 4),
+        weight_add_keep_trial_1=_pv(*polar_subtract(wa1_m, wa1_a, w1_m, w1_a)),
+        weight_add_keep_trial_2=_pv(*polar_subtract(wa2_m, wa2_a, w2_m, w2_a)),
     )
 
 
@@ -262,6 +289,11 @@ def calculate_three_plane(inp: ThreePlaneInput) -> ThreePlaneResult:
     # det = t1 - t2 + t3
     det_m, det_a = polar_subtract(t1_m, t1_a, t2_m, t2_a)
     det_m, det_a = polar_add(det_m, det_a, t3_m, t3_a)
+    cond = _condition_index([
+        [(s11_m, s11_a), (s12_m, s12_a), (s13_m, s13_a)],
+        [(s21_m, s21_a), (s22_m, s22_a), (s23_m, s23_a)],
+        [(s31_m, s31_a), (s32_m, s32_a), (s33_m, s33_a)],
+    ], det_m)
 
     # Cramer's rule for U1: replace column 1 with Ac
     # Num1 = A1c*(S22*S33-S23*S32) - A2c*(S12*S33-S13*S32) + A3c*(S12*S23-S13*S22)
@@ -279,12 +311,13 @@ def calculate_three_plane(inp: ThreePlaneInput) -> ThreePlaneResult:
     u1_m, u1_a = polar_divide(num1_m, num1_a, det_m, det_a)
 
     # Cramer's rule for U2: replace column 2 with Ac
-    # Num2 = S11*(A2c*S33-A3c*S23) - S21*(A1c*S33-A3c*S13) + S31*(A1c*S23-A2c*S13)
-    # Which is: Num2 = S11*(A2c*S33-A3c*S23) - A1c*(S21*S33-S23*S31) + A3c*(S21*S13... no
-    # Proper cofactor expansion with Ac in column 2:
-    n2_cof1_m, n2_cof1_a = _det2(a2_m, a2_a, a3_m, a3_a, s32_m, s32_a, s33_m, s33_a)
-    n2_cof2_m, n2_cof2_a = _det2(a1_m, a1_a, a3_m, a3_a, s31_m, s31_a, s33_m, s33_a)
-    n2_cof3_m, n2_cof3_a = _det2(a1_m, a1_a, a2_m, a2_a, s31_m, s31_a, s32_m, s32_a)
+    # | S11  A1c  S13 |
+    # | S21  A2c  S23 |   expanded along column 1:
+    # | S31  A3c  S33 |
+    # Num2 = S11*(A2c*S33 - S23*A3c) - S21*(A1c*S33 - S13*A3c) + S31*(A1c*S23 - S13*A2c)
+    n2_cof1_m, n2_cof1_a = _det2(a2_m, a2_a, s23_m, s23_a, a3_m, a3_a, s33_m, s33_a)
+    n2_cof2_m, n2_cof2_a = _det2(a1_m, a1_a, s13_m, s13_a, a3_m, a3_a, s33_m, s33_a)
+    n2_cof3_m, n2_cof3_a = _det2(a1_m, a1_a, s13_m, s13_a, a2_m, a2_a, s23_m, s23_a)
 
     n2t1_m, n2t1_a = polar_multiply(s11_m, s11_a, n2_cof1_m, n2_cof1_a)
     n2t2_m, n2t2_a = polar_multiply(s21_m, s21_a, n2_cof2_m, n2_cof2_a)
@@ -296,27 +329,13 @@ def calculate_three_plane(inp: ThreePlaneInput) -> ThreePlaneResult:
     u2_m, u2_a = polar_divide(num2_m, num2_a, det_m, det_a)
 
     # Cramer's rule for U3: replace column 3 with Ac
-    n3_cof1_m, n3_cof1_a = _det2(s22_m, s22_a, a2_m, a2_a, s32_m, s32_a, a3_m, a3_a)
-    n3_cof2_m, n3_cof2_a = _det2(s21_m, s21_a, a1_m, a1_a, s31_m, s31_a, a3_m, a3_a)  # note: not negated yet
-    n3_cof3_m, n3_cof3_a = _det2(s21_m, s21_a, a1_m, a1_a, s22_m, s22_a, a2_m, a2_a)  # note: not negated yet
-
-    # Wait - let me be more careful. The matrix for U3 is:
     # | S11  S12  A1c |
-    # | S21  S22  A2c |
+    # | S21  S22  A2c |   expanded along row 1:
     # | S31  S32  A3c |
-    # Cofactor expansion along column 3 (the Ac column):
-    # = A1c*(S21*S32 - S22*S31) - A2c*(S11*S32 - S12*S31) + A3c*(S11*S22 - S12*S21)
-    # But standard expansion along row 1:
-    # = S11*(S22*A3c - A2c*S32) - S12*(S21*A3c - A2c*S31) + A1c*(S21*S32 - S22*S31)
-
+    # Num3 = S11*(S22*A3c - A2c*S32) - S12*(S21*A3c - A2c*S31) + A1c*(S21*S32 - S22*S31)
     n3_cof1_m, n3_cof1_a = _det2(s22_m, s22_a, a2_m, a2_a, s32_m, s32_a, a3_m, a3_a)
-    n3_cof2_m, n3_cof2_a = _det2(s21_m, s21_a, a1_m, a1_a, s31_m, s31_a, a3_m, a3_a)
+    n3_cof2_m, n3_cof2_a = _det2(s21_m, s21_a, a2_m, a2_a, s31_m, s31_a, a3_m, a3_a)
     n3_cof3_m, n3_cof3_a = _det2(s21_m, s21_a, s22_m, s22_a, s31_m, s31_a, s32_m, s32_a)
-
-    # Hmm wait, _det2(a,b,c,d) = a*d - b*c
-    # For cof1 of row 1: minor = |S22 A2c; S32 A3c| = S22*A3c - A2c*S32 = _det2(S22, A2c, S32, A3c) ✓
-    # For cof2 of row 1: minor = |S21 A1c; S31 A3c| = S21*A3c - A1c*S31 = _det2(S21, A1c, S31, A3c) ✓  (subtract this)
-    # For cof3 of row 1: minor = |S21 S22; S31 S32| = S21*S32 - S22*S31 = _det2(S21, S22, S31, S32) ✓
 
     n3t1_m, n3t1_a = polar_multiply(s11_m, s11_a, n3_cof1_m, n3_cof1_a)
     n3t2_m, n3t2_a = polar_multiply(s12_m, s12_a, n3_cof2_m, n3_cof2_a)
@@ -359,4 +378,40 @@ def calculate_three_plane(inp: ThreePlaneInput) -> ThreePlaneResult:
         force_ratio_2=round(fr2, 4),
         force_3=round(force_3, 4),
         force_ratio_3=round(fr3, 4),
+        condition_index=round(cond, 4),
+        weight_add_keep_trial_1=_pv(*polar_subtract(wa1_m, wa1_a, w1_m, w1_a)),
+        weight_add_keep_trial_2=_pv(*polar_subtract(wa2_m, wa2_a, w2_m, w2_a)),
+        weight_add_keep_trial_3=_pv(*polar_subtract(wa3_m, wa3_a, w3_m, w3_a)),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Weight splitting
+# ---------------------------------------------------------------------------
+
+def split_weight(inp: SplitWeightInput) -> SplitWeightResult:
+    """Split a correction weight between the two adjacent holes of N equally spaced holes.
+
+    Hole 1 is at ``first_hole_angle``; holes are numbered in the direction of
+    increasing angle. With holes at angles t1 < t < t2 (t2 - t1 = 360/N < 180):
+        w1 = W * sin(t2 - t) / sin(t2 - t1)
+        w2 = W * sin(t - t1) / sin(t2 - t1)
+    so that w1 @ t1 + w2 @ t2 = W @ t (vector sum).
+    """
+    spacing = 360.0 / inp.num_holes
+    rel = normalize_angle(inp.angle - inp.first_hole_angle)
+    k = int(rel // spacing) % inp.num_holes
+    frac = rel - k * spacing  # 0 <= frac < spacing
+    s = math.sin(math.radians(spacing))
+    w1 = inp.magnitude * math.sin(math.radians(spacing - frac)) / s
+    w2 = inp.magnitude * math.sin(math.radians(frac)) / s
+    h1 = k + 1
+    h2 = (k + 1) % inp.num_holes + 1
+    return SplitWeightResult(
+        hole_1=h1,
+        hole_1_angle=round(normalize_angle(inp.first_hole_angle + k * spacing), 2),
+        weight_1=round(w1, 4),
+        hole_2=h2,
+        hole_2_angle=round(normalize_angle(inp.first_hole_angle + (k + 1) * spacing), 2),
+        weight_2=round(w2, 4),
     )

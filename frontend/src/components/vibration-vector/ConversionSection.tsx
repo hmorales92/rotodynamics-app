@@ -1,17 +1,35 @@
 import InputField from "../common/InputField";
 import ResultField from "../common/ResultField";
-import type { AmplitudePhase, VibrationSource } from "../../types/vibration";
+import type { AmplitudePhase } from "../../types/vibration";
+
+export interface ConversionRow {
+  label: string;
+  data: AmplitudePhase | null;
+  /** Same quantity in the other unit system (shown smaller, under the main value). */
+  alt?: AmplitudePhase | null;
+  formula?: string;
+}
 
 interface ConversionSectionProps {
-  source: VibrationSource;
   label: string;
   inputUnit: string;
-  phaseUnit?: string;
   amplitude: string;
   phase: string;
   onAmplitudeChange: (v: string) => void;
   onPhaseChange: (v: string) => void;
-  results: { label: string; data: AmplitudePhase | null; formula?: string }[];
+  amplitudeError?: string | null;
+  phaseError?: string | null;
+  sourceAlt?: AmplitudePhase | null;
+  results: ConversionRow[];
+}
+
+function AltLine({ alt }: { alt?: AmplitudePhase | null }) {
+  if (!alt) return null;
+  return (
+    <p className="ml-30 text-xs text-gray-500 font-mono">
+      = {alt.amplitude.toFixed(4)} {alt.unit}
+    </p>
+  );
 }
 
 export default function ConversionSection({
@@ -21,10 +39,13 @@ export default function ConversionSection({
   phase,
   onAmplitudeChange,
   onPhaseChange,
+  amplitudeError,
+  phaseError,
+  sourceAlt,
   results,
 }: ConversionSectionProps) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
+    <div className="rounded-lg border border-gray-200 bg-white p-4 break-inside-avoid">
       <h4 className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">
         Source: {label}
       </h4>
@@ -35,7 +56,9 @@ export default function ConversionSection({
           value={amplitude}
           onChange={onAmplitudeChange}
           min={0}
+          error={amplitudeError}
         />
+        <AltLine alt={sourceAlt} />
         <InputField
           label="Phase"
           unit="deg"
@@ -43,9 +66,10 @@ export default function ConversionSection({
           onChange={onPhaseChange}
           min={0}
           max={359.99}
+          error={phaseError}
         />
       </div>
-      <div className="border-t border-gray-100 pt-3 space-y-2">
+      <div className="border-t border-gray-100 pt-3 space-y-3">
         {results.map((r) => (
           <div key={r.label} className="space-y-1">
             <ResultField
@@ -54,11 +78,8 @@ export default function ConversionSection({
               value={r.data?.amplitude ?? null}
               formula={r.formula}
             />
-            <ResultField
-              label={`${r.label} Phase`}
-              unit="deg"
-              value={r.data?.phase ?? null}
-            />
+            <AltLine alt={r.alt} />
+            <ResultField label={`${r.label} Phase`} unit="deg" value={r.data?.phase ?? null} decimals={2} />
           </div>
         ))}
       </div>

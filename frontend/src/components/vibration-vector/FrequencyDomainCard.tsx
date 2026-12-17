@@ -1,123 +1,155 @@
-import { useState, useMemo } from "react";
 import InputField from "../common/InputField";
+import Card from "../common/Card";
+import FormActions from "../common/FormActions";
+import PolarPlot from "../common/PolarPlot";
 import ConversionSection from "./ConversionSection";
-import VectorPolarChart from "./VectorPolarChart";
-import { calculate } from "../../lib/vibrationEngine";
-import { useUnitSystem } from "../../context/UnitSystemContext";
+import { calculate, UNITS } from "../../lib/vibrationEngine";
+import { useUnitSystem } from "../../context/unitSystem";
+import { num, usePersistentForm } from "../../hooks/usePersistentForm";
 import type { FrequencyUnit, VibrationSource, ConversionResult } from "../../types/vibration";
 
-const UNITS = {
-  english: { displacement: "Mils p-p", velocity: "IPS", acceleration: "G's" },
-  metric: { displacement: "µm p-p", velocity: "mm/s", acceleration: "m/s²" },
+const EMPTY = {
+  frequency: "",
+  displacementAmp: "",
+  displacementPhase: "",
+  velocityAmp: "",
+  velocityPhase: "",
+  accelerationAmp: "",
+  accelerationPhase: "",
 };
 
-interface SectionState {
-  amplitude: string;
-  phase: string;
-}
+const EXAMPLES: Record<FrequencyUnit, Record<string, typeof EMPTY>> = {
+  hz: {
+    english: { ...EMPTY, frequency: "60", displacementAmp: "2", displacementPhase: "45", velocityAmp: "0.5", velocityPhase: "120", accelerationAmp: "1", accelerationPhase: "200" },
+    metric: { ...EMPTY, frequency: "60", displacementAmp: "50", displacementPhase: "45", velocityAmp: "10", velocityPhase: "120", accelerationAmp: "9.8", accelerationPhase: "200" },
+  },
+  cpm: {
+    english: { ...EMPTY, frequency: "3600", displacementAmp: "2", displacementPhase: "45", velocityAmp: "0.5", velocityPhase: "120", accelerationAmp: "1", accelerationPhase: "200" },
+    metric: { ...EMPTY, frequency: "3600", displacementAmp: "50", displacementPhase: "45", velocityAmp: "10", velocityPhase: "120", accelerationAmp: "9.8", accelerationPhase: "200" },
+  },
+};
 
-const INITIAL: SectionState = { amplitude: "", phase: "" };
+const SOURCES: VibrationSource[] = ["displacement", "velocity", "acceleration"];
+const LABEL: Record<VibrationSource, string> = {
+  displacement: "Displacement",
+  velocity: "Velocity",
+  acceleration: "Acceleration",
+};
+const COLORS: Record<VibrationSource, string> = {
+  displacement: "#3b82f6",
+  velocity: "#22c55e",
+  acceleration: "#ef4444",
+};
+const FORMULAS: Record<string, string> = {
+  "displacement>velocity": "vel = freq × disp / K_dv",
+  "displacement>acceleration": "accel = disp × (freq / K_da)²",
+  "velocity>displacement": "disp = K_dv × vel / freq",
+  "velocity>acceleration": "accel = vel × freq / K_va",
+  "acceleration>displacement": "disp = accel × (K_da / freq)²",
+  "acceleration>velocity": "vel = K_va × accel / freq",
+};
 
 interface FrequencyDomainCardProps {
   freqUnit: FrequencyUnit;
   title: string;
 }
 
+function ampError(s: string): string | null {
+  if (s.trim() === "") return null;
+  const v = num(s);
+  return Number.isFinite(v) && v >= 0 ? null : "Must be ≥ 0";
+}
+
+function phaseError(s: string): string | null {
+  if (s.trim() === "") return null;
+  const v = num(s);
+  return Number.isFinite(v) && v >= 0 && v < 360 ? null : "Use 0 to 359.99°";
+}
+
 export default function FrequencyDomainCard({ freqUnit, title }: FrequencyDomainCardProps) {
   const { unitSystem } = useUnitSystem();
-  const [frequency, setFrequency] = useState("");
-  const [sections, setSections] = useState<Record<VibrationSource, SectionState>>({
-    displacement: { ...INITIAL },
-    velocity: { ...INITIAL },
-    acceleration: { ...INITIAL },
-  });
-
+  const form = usePersistentForm(`vibration:${freqUnit}:${unitSystem}`, EMPTY);
+  const v = form.values;
   const units = UNITS[unitSystem];
 
-  const updateSection = (source: VibrationSource, field: "amplitude" | "phase", value: string) => {
-    setSections((prev) => ({
-      ...prev,
-      [source]: { ...prev[source], [field]: value },
-    }));
-  };
+  const freq = num(v.frequency);
+  const freqError = v.frequency.trim() !== "" && !(freq > 0) ? "Must be > 0" : null;
 
-  const computeResult = (source: VibrationSource): ConversionResult | null => {
-    const freq = parseFloat(frequency);
-    const amp = parseFloat(sections[source].amplitude);
-    const ph = parseFloat(sections[source].phase);
-    if (isNaN(freq) || freq <= 0 || isNaN(amp) || amp < 0 || isNaN(ph) || ph < 0 || ph >= 360) {
-      return null;
-    }
-    return calculate(freq, freqUnit, unitSystem, source, amp, ph);
-  };
-
-  const results = useMemo(() => ({
-    displacement: computeResult("displacement"),
-    velocity: computeResult("velocity"),
-    acceleration: computeResult("acceleration"),
-  }), [frequency, sections, unitSystem]);
-
-  // Find the first non-null result for the chart
-  const activeResult = results.displacement ?? results.velocity ?? results.acceleration;
+  const results = {} as Record<VibrationSource, ConversionResult | null>;
+  for (const source of SOURCES) {
+    const amp = num(v[`${source}Amp`]);
+    const ph = num(v[`${source}Phase`]);
+    const ok = freq > 0 && amp >= 0 && ph >= 0 && ph < 360;
+    results[source] = ok ? calculate(freq, freqUnit, unitSystem, source, amp, ph) : null;
+  }
 
   return (
-    <div className="rounded-xl border border-gray-300 bg-gray-50 p-5">
-      <h3 className="text-lg font-bold text-gray-800 mb-4">{title}</h3>
-      <div className="mb-4">
+    <Card title={title}>
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <InputField
           label="Frequency"
           unit={freqUnit.toUpperCase()}
-          value={frequency}
-          onChange={setFrequency}
+          value={v.frequency}
+          onChange={form.set("frequency")}
           min={0}
+          error={freqError}
+        />
+        <FormActions
+          onExample={() => form.reset(EXAMPLES[freqUnit][unitSystem])}
+          onClear={() => form.reset(EMPTY)}
         />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
-        <ConversionSection
-          source="displacement"
-          label="Displacement"
-          inputUnit={units.displacement}
-          amplitude={sections.displacement.amplitude}
-          phase={sections.displacement.phase}
-          onAmplitudeChange={(v) => updateSection("displacement", "amplitude", v)}
-          onPhaseChange={(v) => updateSection("displacement", "phase", v)}
-          results={[
-            { label: "Velocity", data: results.displacement?.velocity ?? null, formula: "vel = freq × disp / K_dv" },
-            { label: "Acceleration", data: results.displacement?.acceleration ?? null, formula: "accel = disp × (freq / K_da)²" },
-          ]}
-        />
-        <ConversionSection
-          source="velocity"
-          label="Velocity"
-          inputUnit={units.velocity}
-          amplitude={sections.velocity.amplitude}
-          phase={sections.velocity.phase}
-          onAmplitudeChange={(v) => updateSection("velocity", "amplitude", v)}
-          onPhaseChange={(v) => updateSection("velocity", "phase", v)}
-          results={[
-            { label: "Displacement", data: results.velocity?.displacement ?? null, formula: "disp = K_dv × vel / freq" },
-            { label: "Acceleration", data: results.velocity?.acceleration ?? null, formula: "accel = vel × freq / K_va" },
-          ]}
-        />
-        <ConversionSection
-          source="acceleration"
-          label="Acceleration"
-          inputUnit={units.acceleration}
-          amplitude={sections.acceleration.amplitude}
-          phase={sections.acceleration.phase}
-          onAmplitudeChange={(v) => updateSection("acceleration", "amplitude", v)}
-          onPhaseChange={(v) => updateSection("acceleration", "phase", v)}
-          results={[
-            { label: "Displacement", data: results.acceleration?.displacement ?? null, formula: "disp = accel × (K_da / freq)²" },
-            { label: "Velocity", data: results.acceleration?.velocity ?? null, formula: "vel = K_va × accel / freq" },
-          ]}
-        />
+        {SOURCES.map((source) => {
+          const r = results[source];
+          const others = SOURCES.filter((s) => s !== source);
+          return (
+            <ConversionSection
+              key={source}
+              label={LABEL[source]}
+              inputUnit={units[source]}
+              amplitude={v[`${source}Amp`]}
+              phase={v[`${source}Phase`]}
+              onAmplitudeChange={form.set(`${source}Amp`)}
+              onPhaseChange={form.set(`${source}Phase`)}
+              amplitudeError={ampError(v[`${source}Amp`])}
+              phaseError={phaseError(v[`${source}Phase`])}
+              sourceAlt={r?.[`${source}_alt`] ?? null}
+              results={others.map((o) => ({
+                label: LABEL[o],
+                data: r?.[o] ?? null,
+                alt: r?.[`${o}_alt`] ?? null,
+                formula: FORMULAS[`${source}>${o}`],
+              }))}
+            />
+          );
+        })}
       </div>
 
-      {activeResult && (
-        <VectorPolarChart result={activeResult} />
+      {SOURCES.some((s) => results[s]) && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {SOURCES.map((source) => {
+            const r = results[source];
+            if (!r) return <div key={source} className="hidden lg:block" />;
+            return (
+              <PolarPlot
+                key={source}
+                title={`From ${LABEL[source].toLowerCase()}`}
+                normalize
+                note="Arrows show phase only: the three quantities use different units."
+                vectors={SOURCES.map((q) => ({
+                  label: LABEL[q],
+                  magnitude: r[q].amplitude,
+                  angle: r[q].phase,
+                  unit: r[q].unit,
+                  color: COLORS[q],
+                }))}
+              />
+            );
+          })}
+        </div>
       )}
-    </div>
+    </Card>
   );
 }

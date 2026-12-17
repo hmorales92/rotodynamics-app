@@ -6,9 +6,18 @@ const modules = [
   { path: "/coupling", label: "Coupling & Thrust" },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  open: boolean;
+  onNavigate: () => void;
+}
+
+export default function Sidebar({ open, onNavigate }: SidebarProps) {
   return (
-    <aside className="w-56 bg-slate-800 text-white flex flex-col min-h-screen">
+    <aside
+      className={`fixed inset-y-0 left-0 z-30 w-56 bg-slate-800 text-white flex flex-col transition-transform md:static md:translate-x-0 md:min-h-screen print:hidden ${
+        open ? "translate-x-0" : "-translate-x-full"
+      }`}
+    >
       <div className="px-4 py-5 border-b border-slate-700">
         <h2 className="text-lg font-bold tracking-tight">Rotodynamics</h2>
         <p className="text-xs text-slate-400 mt-1">Wilpat Calculator</p>
@@ -18,11 +27,10 @@ export default function Sidebar() {
           <NavLink
             key={m.path}
             to={m.path}
+            onClick={onNavigate}
             className={({ isActive }) =>
               `block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                isActive
-                  ? "bg-slate-700 text-white"
-                  : "text-slate-300 hover:bg-slate-700 hover:text-white"
+                isActive ? "bg-slate-700 text-white" : "text-slate-300 hover:bg-slate-700 hover:text-white"
               }`
             }
           >
@@ -30,6 +38,7 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
+      <p className="px-4 py-3 text-[11px] text-slate-500">v{__APP_VERSION__}</p>
     </aside>
   );
 }

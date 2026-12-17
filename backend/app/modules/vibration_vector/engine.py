@@ -38,7 +38,8 @@ def accel_to_vel(freq: float, accel: float, k_va: float) -> float:
 
 def phase_add_90(angle: float) -> float:
     """Displacement → Velocity phase shift (+90° lead)."""
-    return angle + 270.0 if angle <= 90.0 else angle - 90.0
+    # "< 90" (not "<= 90") so that 90° maps to 0° instead of 360°
+    return angle + 270.0 if angle < 90.0 else angle - 90.0
 
 
 def phase_add_180(angle: float) -> float:
@@ -55,8 +56,9 @@ def phase_sub_90(angle: float) -> float:
 # ---------------------------------------------------------------------------
 
 UNITS = {
-    "english": {"displacement": "Mils p-p", "velocity": "IPS", "acceleration": "G's"},
-    "metric": {"displacement": "µm p-p", "velocity": "mm/s", "acceleration": "m/s²"},
+    # Displacement is peak-to-peak; velocity and acceleration are peak (0-pk)
+    "english": {"displacement": "Mils p-p", "velocity": "IPS pk", "acceleration": "G's pk"},
+    "metric": {"displacement": "µm p-p", "velocity": "mm/s pk", "acceleration": "m/s² pk"},
 }
 
 # ---------------------------------------------------------------------------
