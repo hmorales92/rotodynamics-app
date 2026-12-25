@@ -1,6 +1,7 @@
 import { HashRouter, MemoryRouter, Routes, Route, Navigate } from "react-router-dom";
 import type { ReactNode } from "react";
 import { UnitSystemProvider } from "./context/UnitSystemProvider";
+import { LanguageProvider } from "./context/LanguageProvider";
 import AppLayout from "./components/layout/AppLayout";
 import VibrationVectorPage from "./components/vibration-vector/VibrationVectorPage";
 import BalancingPage from "./components/balancing/BalancingPage";
@@ -30,6 +31,7 @@ function Router({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
+    <LanguageProvider>
     <UnitSystemProvider>
       <Router>
         <Routes>
@@ -42,5 +44,6 @@ export default function App() {
         </Routes>
       </Router>
     </UnitSystemProvider>
+    </LanguageProvider>
   );
 }

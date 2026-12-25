@@ -1,9 +1,12 @@
 import { num } from "../../hooks/usePersistentForm";
 import type { PolarVector, UnitSystem } from "../../types/balancing";
 
-export const UNITS: Record<UnitSystem, { vib: string; radius: string; weight: string; calWt: string; force: string; sens: string }> = {
-  english: { vib: "Mils,pp", radius: "Inches", weight: "Pounds", calWt: "Grams", force: "Pounds", sens: "Mils,pp/Gram" },
-  metric: { vib: "µm,pp", radius: "mm", weight: "Kilograms", calWt: "Grams", force: "Kilograms", sens: "µm,pp/Gram" },
+export const UNITS: Record<
+  UnitSystem,
+  { vib: string; radius: string; weight: string; calWt: string; force: string; sens: string; moment: string }
+> = {
+  english: { vib: "mils p-p", radius: "in", weight: "lb", calWt: "g", force: "lb", sens: "mils p-p/g", moment: "g·in" },
+  metric: { vib: "µm p-p", radius: "mm", weight: "kg", calWt: "g", force: "kgf", sens: "µm p-p/g", moment: "g·mm" },
 };
 
 /** Rule-of-thumb thresholds used for the warnings below. */

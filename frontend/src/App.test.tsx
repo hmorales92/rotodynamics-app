@@ -18,6 +18,8 @@ function loadExample() {
 
 beforeEach(() => {
   localStorage.clear();
+  // Most checks below read English labels; the Spanish default has its own test
+  localStorage.setItem("rotodynamics:lang", "en");
   go("#/");
 });
 
@@ -106,7 +108,7 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: "Draw" }));
     const results = screen.getByRole("heading", { name: "Results" }).closest("section")!;
-    expect(within(results).getAllByText("Mils").length).toBe(2);
+    expect(within(results).getAllByText("mils").length).toBe(2);
   });
 
   it("rejects an inner diameter larger than the outer diameter", () => {
@@ -115,5 +117,61 @@ describe("App", () => {
     fireEvent.change(screen.getByLabelText("Inner Diameter"), { target: { value: "10" } });
     expect(screen.getAllByText(/Inner diameter must be smaller/).length).toBeGreaterThan(0);
     expect(screen.queryByText("Hub/Bore Ratio")).toBeNull();
+  });
+
+  it("starts in Spanish and switches to English", () => {
+    localStorage.removeItem("rotodynamics:lang");
+    render(<App />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Conversión de vectores de vibración");
+    fireEvent.click(screen.getByRole("button", { name: /Idioma/ }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Vibration Vector Conversion");
+  });
+
+  it("converts with RMS velocity and lead phase", () => {
+    render(<App />);
+    const selects = screen.getAllByRole("combobox");
+    // Velocity detection -> RMS
+    fireEvent.change(selects[1], { target: { value: "rms" } });
+    loadExample();
+    // 2 mils p-p at 60 Hz -> 0.377 IPS pk -> 0.2666 IPS rms
+    expect(screen.getAllByText("0.2666").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("IPS rms").length).toBeGreaterThan(0);
+  });
+
+  it("solves the N-plane x M-point example and checks the tolerance", () => {
+    go("#/balancing");
+    render(<App />);
+    fireEvent.click(screen.getByRole("tab", { name: "N planes × M points" }));
+    loadExample();
+    expect(screen.getByText("Add at plane 1")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Unbalance and tolerance" })).toBeTruthy();
+    expect(screen.getAllByText(/pass|fail/).length).toBeGreaterThan(0);
+    // Verification run adds the trim correction once every reading is in
+    fireEvent.click(screen.getByLabelText(/Verification run/));
+    expect(screen.getByText(/missing a reading/)).toBeTruthy();
+    // One-shot: copy the coefficients, then only the initial readings are needed
+    fireEvent.click(screen.getByLabelText(/Verification run/));
+    fireEvent.click(screen.getByRole("button", { name: /one-shot balancing/ }));
+    expect(screen.getByText(/Coefficients copied/)).toBeTruthy();
+    expect(screen.queryByText("Add at plane 1")).toBeNull();
+  });
+
+  it("sizes a trial weight and saves and reloads a job", () => {
+    go("#/balancing");
+    render(<App />);
+    fireEvent.click(screen.getByRole("tab", { name: "Tolerance & trial weight" }));
+    loadExample();
+    expect(screen.getByText("Suggested trial weight")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("tab", { name: "1-Plane" }));
+    loadExample();
+    fireEvent.change(screen.getByLabelText("Equipment / tag"), { target: { value: "K-101" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save job" }));
+    expect(screen.getByText("K-101")).toBeTruthy();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.queryByText("Unbalance (U)")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Load" }));
+    expect(screen.getByText("Unbalance (U)")).toBeTruthy();
   });
 });

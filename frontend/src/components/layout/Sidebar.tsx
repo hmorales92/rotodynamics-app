@@ -1,10 +1,5 @@
 import { NavLink } from "react-router-dom";
-
-const modules = [
-  { path: "/vibration-vector", label: "Vibration Vector" },
-  { path: "/balancing", label: "Balancing" },
-  { path: "/coupling", label: "Coupling & Thrust" },
-];
+import { useT } from "../../context/language";
 
 interface SidebarProps {
   open: boolean;
@@ -12,6 +7,12 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ open, onNavigate }: SidebarProps) {
+  const t = useT();
+  const modules = [
+    { path: "/vibration-vector", label: t("Vectores de vibración", "Vibration Vector") },
+    { path: "/balancing", label: t("Balanceo", "Balancing") },
+    { path: "/coupling", label: t("Acople y empuje", "Coupling & Thrust") },
+  ];
   return (
     <aside
       className={`fixed inset-y-0 left-0 z-30 w-56 bg-slate-800 text-white flex flex-col transition-transform md:static md:translate-x-0 md:min-h-screen print:hidden ${
@@ -20,7 +21,7 @@ export default function Sidebar({ open, onNavigate }: SidebarProps) {
     >
       <div className="px-4 py-5 border-b border-slate-700">
         <h2 className="text-lg font-bold tracking-tight">Rotodynamics</h2>
-        <p className="text-xs text-slate-400 mt-1">Wilpat Calculator</p>
+        <p className="text-xs text-slate-400 mt-1">{t("Calculadora Wilpat", "Wilpat Calculator")}</p>
       </div>
       <nav className="flex-1 px-2 py-4 space-y-1">
         {modules.map((m) => (

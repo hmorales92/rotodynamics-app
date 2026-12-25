@@ -90,6 +90,9 @@ export interface TwoPlaneResult {
   condition_index: number;
   weight_add_keep_trial_1: PolarVector;
   weight_add_keep_trial_2: PolarVector;
+  /** RMS over probes of |C_j| / |A|: effect of trial weight j */
+  trial_effect_1: number;
+  trial_effect_2: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -155,6 +158,9 @@ export interface ThreePlaneResult {
   weight_add_keep_trial_1: PolarVector;
   weight_add_keep_trial_2: PolarVector;
   weight_add_keep_trial_3: PolarVector;
+  trial_effect_1: number;
+  trial_effect_2: number;
+  trial_effect_3: number;
 }
 
 export interface SplitWeightResult {
@@ -164,4 +170,91 @@ export interface SplitWeightResult {
   hole_2: number;
   hole_2_angle: number;
   weight_2: number;
+}
+
+// ---------------------------------------------------------------------------
+// General influence-coefficient balancing (N planes x M points)
+// ---------------------------------------------------------------------------
+
+export type TrialMode = "independent" | "cumulative";
+export type PhaseConvention = "lag" | "lead";
+export type WeightDirection = "against" | "with";
+
+export interface InfluencePlane {
+  radius: number;
+  trial_weight?: number;
+  trial_angle?: number;
+  journal_load?: number | null;
+}
+
+export interface InfluencePoint {
+  label?: string;
+  slow_roll?: PolarVector;
+  initial: PolarVector;
+  trial_runs?: PolarVector[];
+  weight?: number;
+  residual?: PolarVector | null;
+}
+
+export interface InfluenceInput {
+  unit_system: UnitSystem;
+  speed_rpm: number;
+  rotor_weight?: number | null;
+  planes: InfluencePlane[];
+  points: InfluencePoint[];
+  trial_mode?: TrialMode;
+  coefficients?: PolarVector[][] | null;
+  phase_convention?: PhaseConvention;
+  weight_angle_direction?: WeightDirection;
+  max_speed_rpm?: number | null;
+  iso_grade?: number | null;
+}
+
+export interface PlaneTolerance {
+  api: number | null;
+  iso: number | null;
+  api_grams: number | null;
+  iso_grams: number | null;
+}
+
+export interface InfluenceResult {
+  exact: boolean;
+  coefficients: PolarVector[][];
+  initial_compensated: PolarVector[];
+  trial_effect: number[] | null;
+  correction: PolarVector[];
+  unbalance: PolarVector[];
+  correction_keep_trial: PolarVector[] | null;
+  predicted_residual: PolarVector[];
+  initial_rms: number;
+  predicted_rms: number;
+  condition_index: number;
+  force: number[];
+  force_ratio: number[] | null;
+  unbalance_moment: number[];
+  tolerance: PlaneTolerance[] | null;
+  measured_residual: PolarVector[] | null;
+  measured_rms: number | null;
+  trim_correction: PolarVector[] | null;
+  residual_moment: number[] | null;
+}
+
+export interface ToleranceInput {
+  unit_system: UnitSystem;
+  max_speed_rpm: number;
+  journal_load: number;
+  radius: number;
+  iso_grade?: number;
+  trial_force_fraction?: number;
+  trial_speed_rpm?: number | null;
+}
+
+export interface ToleranceResult {
+  api_moment: number;
+  api_grams: number;
+  api_oz_in: number | null;
+  iso_moment: number;
+  iso_grams: number;
+  trial_weight: number;
+  trial_force: number;
 }

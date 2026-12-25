@@ -2,6 +2,18 @@ export type UnitSystem = "english" | "metric";
 export type FrequencyUnit = "hz" | "cpm";
 export type VibrationSource = "displacement" | "velocity" | "acceleration";
 
+export type Detection = "pk" | "pp" | "rms";
+export type PhaseConvention = "lag" | "lead";
+
+export interface ConversionOptions {
+  /** Detection of the typed amplitude (default: the source's usual one) */
+  inputDetection?: Detection | null;
+  displacementDetection?: Detection;
+  velocityDetection?: Detection;
+  accelerationDetection?: Detection;
+  phaseConvention?: PhaseConvention;
+}
+
 export interface VibrationInput {
   frequency: number;
   frequency_unit: FrequencyUnit;

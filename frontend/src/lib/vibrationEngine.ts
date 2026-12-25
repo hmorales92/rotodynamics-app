@@ -3,6 +3,8 @@ import type {
   FrequencyUnit,
   VibrationSource,
   ConversionResult,
+  ConversionOptions,
+  Detection,
 } from "../types/vibration";
 
 // Constants keyed by (unitSystem, freqUnit)
@@ -15,11 +17,36 @@ const CONSTANTS: Record<string, { dv: number; da: number; va: number }> = {
 
 const UNIT_FACTORS = { length: 25.4, velocity: 25.4, accel: 9.8066 };
 
-export const UNITS = {
-  // Displacement is peak-to-peak; velocity and acceleration are peak (0-pk)
-  english: { displacement: "Mils p-p", velocity: "IPS pk", acceleration: "G's pk" },
-  metric: { displacement: "µm p-p", velocity: "mm/s pk", acceleration: "m/s² pk" },
+type Quantity = "displacement" | "velocity" | "acceleration";
+
+const BASE_UNITS: Record<UnitSystem, Record<Quantity, string>> = {
+  english: { displacement: "Mils", velocity: "IPS", acceleration: "G's" },
+  metric: { displacement: "µm", velocity: "mm/s", acceleration: "m/s²" },
 };
+const DETECTION_LABEL: Record<Detection, string> = { pp: "p-p", pk: "pk", rms: "rms" };
+
+/** The conversion constants work with displacement p-p and velocity/acceleration pk. */
+export const STANDARD_DETECTION: Record<Quantity, Detection> = {
+  displacement: "pp",
+  velocity: "pk",
+  acceleration: "pk",
+};
+
+/** Peak value = reading × factor (pure sine wave). */
+const TO_PEAK: Record<Detection, number> = { pk: 1, pp: 0.5, rms: Math.SQRT2 };
+
+export function changeDetection(value: number, from: Detection, to: Detection): number {
+  return (value * TO_PEAK[from]) / TO_PEAK[to];
+}
+
+export function unitLabel(unitSystem: UnitSystem, q: Quantity, d: Detection): string {
+  return `${BASE_UNITS[unitSystem][q]} ${DETECTION_LABEL[d]}`;
+}
+
+/** Lead <-> lag phase: angle -> 360 - angle (0 stays 0). */
+function mirror(angle: number): number {
+  return (360 - angle) % 360;
+}
 
 // Amplitude conversions
 function dispToVel(freq: number, disp: number, kDv: number): number {
@@ -65,10 +92,15 @@ export function calculate(
   frequencyUnit: FrequencyUnit,
   unitSystem: UnitSystem,
   source: VibrationSource,
-  amplitude: number,
-  phase: number
+  amplitudeIn: number,
+  phaseIn: number,
+  opts: ConversionOptions = {},
 ): ConversionResult | null {
   if (frequency <= 0) return null;
+  const std = STANDARD_DETECTION[source];
+  const amplitude = changeDetection(amplitudeIn, opts.inputDetection ?? std, std);
+  const lead = opts.phaseConvention === "lead";
+  const phase = lead ? mirror(phaseIn) : phaseIn;
 
   const k = CONSTANTS[`${unitSystem}-${frequencyUnit}`];
   const { dv: kDv, da: kDa, va: kVa } = k;
@@ -97,9 +129,28 @@ export function calculate(
     vPh = phaseSub90(phase);
   }
 
-  const units = UNITS[unitSystem];
-  const altSys = unitSystem === "english" ? "metric" : "english";
-  const altUnits = UNITS[altSys];
+  if (lead) {
+    dPh = mirror(dPh);
+    vPh = mirror(vPh);
+    aPh = mirror(aPh);
+  }
+  const det: Record<Quantity, Detection> = {
+    displacement: opts.displacementDetection ?? "pp",
+    velocity: opts.velocityDetection ?? "pk",
+    acceleration: opts.accelerationDetection ?? "pk",
+  };
+  dAmp = changeDetection(dAmp, "pp", det.displacement);
+  vAmp = changeDetection(vAmp, "pk", det.velocity);
+  aAmp = changeDetection(aAmp, "pk", det.acceleration);
+
+  const altSys: UnitSystem = unitSystem === "english" ? "metric" : "english";
+  const label = (sys: UnitSystem) => ({
+    displacement: unitLabel(sys, "displacement", det.displacement),
+    velocity: unitLabel(sys, "velocity", det.velocity),
+    acceleration: unitLabel(sys, "acceleration", det.acceleration),
+  });
+  const units = label(unitSystem);
+  const altUnits = label(altSys);
 
   let dAlt: number, vAlt: number, aAlt: number;
   if (unitSystem === "english") {

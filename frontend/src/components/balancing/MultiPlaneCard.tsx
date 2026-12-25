@@ -1,9 +1,11 @@
 import InputField from "../common/InputField";
 import Card from "../common/Card";
 import FormActions from "../common/FormActions";
+import JobBar from "../common/JobBar";
 import PolarPlot, { type PolarItem } from "../common/PolarPlot";
 import VectorResultRow from "./VectorResultRow";
-import { VecInput, SubHeading, MissingInputs, ConditionWarning, KeepTrialRows, ForceRow } from "./shared";
+import { VecInput, SubHeading, MissingInputs, ConditionWarning, KeepTrialRows, ForceRow, TrialEffectWarning } from "./shared";
+import { useT, type Translate } from "../../context/language";
 import { UNITS, vec, calWeight, positive, emptyForm, exampleForm, type Values } from "./balancingForm";
 import { calculateTwoPlane, calculateThreePlane } from "../../lib/balancingEngine";
 import { useUnitSystem } from "../../context/unitSystem";
@@ -12,11 +14,12 @@ import type { PolarVector, TwoPlaneResult, ThreePlaneResult, UnitSystem, Variant
 
 type Planes = 2 | 3;
 
-const VARIANT_LABELS: Record<Variant, string> = {
-  A: "A — Each weight added/removed independently",
-  B: "B — W1 added first, then W2 added (W1 remains)",
-  C: "C — W2 added first, then W1 added (W2 remains)",
-};
+function variantLabel(variant: Variant, t: Translate): string {
+  if (variant === "A") return t("A: cada peso se pone y se quita por separado", "A: each weight added/removed independently");
+  if (variant === "B")
+    return t("B: primero W1, luego W2 (W1 se queda puesto)", "B: W1 added first, then W2 added (W1 remains)");
+  return t("C: primero W2, luego W1 (W2 se queda puesto)", "C: W2 added first, then W1 added (W2 remains)");
+}
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
@@ -113,6 +116,7 @@ function planeVectors(res: Result, n: Planes) {
       [res.force_2, res.force_ratio_2],
       ...(three ? [[three.force_3, three.force_ratio_3]] : []),
     ],
+    effect: [res.trial_effect_1, res.trial_effect_2, ...(three ? [three.trial_effect_3] : [])],
     s: three
       ? [[three.s11, three.s12, three.s13], [three.s21, three.s22, three.s23], [three.s31, three.s32, three.s33]]
       : [[res.s11, res.s12], [res.s21, res.s22]],
@@ -121,8 +125,10 @@ function planeVectors(res: Result, n: Planes) {
 
 export default function MultiPlaneCard({ planes }: { planes: Planes }) {
   const { unitSystem } = useUnitSystem();
+  const t = useT();
   const units = UNITS[unitSystem];
-  const form = usePersistentForm(`balancing:${planes}:${unitSystem}`, EMPTY[planes]);
+  const formKey = `balancing:${planes}:${unitSystem}`;
+  const form = usePersistentForm(formKey, EMPTY[planes]);
   const v = form.values;
   const idx = range(planes);
   const result = compute(planes, unitSystem, v);
@@ -130,8 +136,14 @@ export default function MultiPlaneCard({ planes }: { planes: Planes }) {
 
   return (
     <div className="space-y-4">
+      <JobBar
+        formKey={formKey}
+        reportTitle={t(`Informe de balanceo en ${planes} planos`, `${planes}-plane balancing report`)}
+        values={v}
+        onLoad={(vals) => form.reset({ ...EMPTY[planes], ...vals })}
+      />
       {planes === 2 && (
-        <Card title="Weight Sequence Variant">
+        <Card title={t("Secuencia de pesos de prueba", "Weight Sequence Variant")}>
           <div className="space-y-2">
             {(["A", "B", "C"] as Variant[]).map((variant) => (
               <label key={variant} className="flex items-center gap-2 cursor-pointer">
@@ -143,43 +155,43 @@ export default function MultiPlaneCard({ planes }: { planes: Planes }) {
                   onChange={() => form.set("variant")(variant)}
                   className="text-blue-600"
                 />
-                <span className="text-sm">{VARIANT_LABELS[variant]}</span>
+                <span className="text-sm">{variantLabel(variant, t)}</span>
               </label>
             ))}
           </div>
         </Card>
       )}
 
-      <Card title="Machine Parameters">
+      <Card title={t("Datos de la máquina", "Machine Parameters")}>
         <div className="flex flex-wrap justify-between gap-3">
           <div className="space-y-2">
-            <InputField label="Speed" unit="RPM" value={v.rpm} onChange={form.set("rpm")} min={0} />
+            <InputField label={t("Velocidad", "Speed")} unit="RPM" value={v.rpm} onChange={form.set("rpm")} min={0} />
             {idx.map((i) => (
-              <InputField key={i} label={`Radius Plane ${i}`} unit={units.radius} value={v[`r${i}`]} onChange={form.set(`r${i}`)} min={0} />
+              <InputField key={i} label={`${t("Radio plano", "Radius Plane")} ${i}`} unit={units.radius} value={v[`r${i}`]} onChange={form.set(`r${i}`)} min={0} />
             ))}
-            <InputField label="Rotor Weight" unit={units.weight} value={v.rotorWeight} onChange={form.set("rotorWeight")} min={0} />
+            <InputField label={t("Peso del rotor", "Rotor Weight")} unit={units.weight} value={v.rotorWeight} onChange={form.set("rotorWeight")} min={0} />
           </div>
           <FormActions onExample={() => form.reset(EXAMPLES[planes][unitSystem])} onClear={() => form.reset(EMPTY[planes])} />
         </div>
       </Card>
 
-      <Card title="Vibration Data">
+      <Card title={t("Datos de vibración", "Vibration Data")}>
         <div className="space-y-2">
-          <SubHeading>Slow Roll (Runout)</SubHeading>
+          <SubHeading>{t("Slow roll (runout)", "Slow Roll (Runout)")}</SubHeading>
           {idx.map((i) => (
-            <VecInput key={i} label={`E${i} (Probe ${i})`} unit={units.vib} values={v} name={`sr${i}`} set={form.set} />
+            <VecInput key={i} label={`E${i} (${t("sensor", "Probe")} ${i})`} unit={units.vib} values={v} name={`sr${i}`} set={form.set} />
           ))}
-          <SubHeading>Initial Vibration</SubHeading>
+          <SubHeading>{t("Vibración inicial", "Initial Vibration")}</SubHeading>
           {idx.map((i) => (
-            <VecInput key={i} label={`A${i} (Probe ${i})`} unit={units.vib} values={v} name={`a${i}`} set={form.set} />
+            <VecInput key={i} label={`A${i} (${t("sensor", "Probe")} ${i})`} unit={units.vib} values={v} name={`a${i}`} set={form.set} />
           ))}
           {idx.map((plane) => (
             <div key={plane} className="space-y-2">
-              <SubHeading>Cal Weight at Plane {plane}</SubHeading>
+              <SubHeading>{t("Peso de prueba en el plano", "Cal Weight at Plane")} {plane}</SubHeading>
               {idx.map((probe) => (
                 <VecInput
                   key={probe}
-                  label={`B${probe}${plane} (Probe ${probe})`}
+                  label={`B${probe}${plane} (${t("sensor", "Probe")} ${probe})`}
                   unit={units.vib}
                   values={v}
                   name={`b${probe}${plane}`}
@@ -190,9 +202,9 @@ export default function MultiPlaneCard({ planes }: { planes: Planes }) {
           ))}
         </div>
         <div className="mt-3 pt-3 border-t border-gray-200 space-y-2">
-          <SubHeading>Calibration Weights</SubHeading>
+          <SubHeading>{t("Pesos de prueba", "Calibration Weights")}</SubHeading>
           {idx.map((i) => (
-            <VecInput key={i} label={`W${i} (Plane ${i})`} unit={units.calWt} values={v} name={`w${i}`} set={form.set} weight />
+            <VecInput key={i} label={`W${i} (${t("plano", "Plane")} ${i})`} unit={units.calWt} values={v} name={`w${i}`} set={form.set} weight />
           ))}
         </div>
       </Card>
@@ -202,8 +214,13 @@ export default function MultiPlaneCard({ planes }: { planes: Planes }) {
       {result && pv && (
         <>
           <ConditionWarning index={result.condition_index} />
-          <Card title="Results">
-            <SubHeading>Sensitivity Matrix ({planes}×{planes})</SubHeading>
+          {idx.map((i) => (
+            <TrialEffectWarning key={i} ratio={pv.effect[i - 1]} plane={i} />
+          ))}
+          <Card title={t("Resultados", "Results")}>
+            <SubHeading>
+              {t("Matriz de sensibilidad", "Sensitivity Matrix")} ({planes}×{planes})
+            </SubHeading>
             <div className={`grid grid-cols-1 ${planes === 3 ? "xl:grid-cols-3" : "lg:grid-cols-2"} gap-x-4 gap-y-1 mb-4 mt-2`}>
               {idx.map((plane) => (
                 <div key={plane} className="space-y-1">
@@ -214,39 +231,45 @@ export default function MultiPlaneCard({ planes }: { planes: Planes }) {
               ))}
             </div>
             <p className="text-xs text-gray-500 mb-3">
-              Condition index: <span className="font-mono">{result.condition_index.toFixed(3)}</span> (1 = planes fully
-              independent, near 0 = planes respond alike).
+              {t("Índice de condición", "Condition index")}:{" "}
+              <span className="font-mono">{result.condition_index.toFixed(3)}</span> (
+              {t(
+                "1 = planos totalmente independientes, cerca de 0 = los planos responden igual",
+                "1 = planes fully independent, near 0 = planes respond alike",
+              )}
+              ). {t("Efecto de cada peso de prueba", "Effect of each trial weight")}:{" "}
+              <span className="font-mono">{pv.effect.map((e) => `${(e * 100).toFixed(0)} %`).join(" · ")}</span>.
             </p>
 
-            <SubHeading>Balance Solution</SubHeading>
+            <SubHeading>{t("Solución de balanceo", "Balance Solution")}</SubHeading>
             <div className="space-y-1 mb-2 mt-2">
               {idx.map((i) => (
                 <div key={i} className="space-y-1">
-                  <VectorResultRow label={`Unbalance U${i}`} vector={pv.u[i - 1]} magUnit={units.calWt} />
-                  <VectorResultRow label={`Weight Add W${i}`} vector={pv.wa[i - 1]} magUnit={units.calWt} />
+                  <VectorResultRow label={`${t("Desbalance", "Unbalance")} U${i}`} vector={pv.u[i - 1]} magUnit={units.calWt} />
+                  <VectorResultRow label={`${t("Peso a agregar", "Weight Add")} W${i}`} vector={pv.wa[i - 1]} magUnit={units.calWt} />
                 </div>
               ))}
             </div>
-            <KeepTrialRows rows={idx.map((i) => ({ label: `Weight Add W${i}`, vector: pv.keep[i - 1] }))} />
+            <KeepTrialRows rows={idx.map((i) => ({ label: `${t("Peso a agregar", "Weight Add")} W${i}`, vector: pv.keep[i - 1] }))} />
 
             <div className="border-t border-gray-200 pt-3 mt-3 space-y-1">
               {idx.map((i) => (
-                <ForceRow key={i} label={`Force P${i}`} force={pv.force[i - 1][0]} ratio={pv.force[i - 1][1]} unit={units.force} />
+                <ForceRow key={i} label={`${t("Fuerza", "Force")} P${i}`} force={pv.force[i - 1][0]} ratio={pv.force[i - 1][1]} unit={units.force} />
               ))}
             </div>
           </Card>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <PolarPlot
-              title="Initial vibration (compensated)"
+              title={t("Vibración inicial (compensada)", "Initial vibration (compensated)")}
               vectors={idx.map<PolarItem>((i) => ({
                 label: `A${i}`, magnitude: pv.a[i - 1].magnitude, angle: pv.a[i - 1].angle, unit: units.vib, color: VIB_COLORS[i - 1],
               }))}
             />
             <PolarPlot
-              title="Correction weights"
+              title={t("Pesos de corrección", "Correction weights")}
               vectors={idx.map<PolarItem>((i) => ({
-                label: `W${i} add`, magnitude: pv.wa[i - 1].magnitude, angle: pv.wa[i - 1].angle, unit: "g", color: WEIGHT_COLORS[i - 1],
+                label: `W${i} ${t("agregar", "add")}`, magnitude: pv.wa[i - 1].magnitude, angle: pv.wa[i - 1].angle, unit: "g", color: WEIGHT_COLORS[i - 1],
               }))}
             />
           </div>

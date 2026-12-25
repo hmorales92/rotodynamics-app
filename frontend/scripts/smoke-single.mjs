@@ -31,12 +31,12 @@ async function check(url) {
   d.body.appendChild(s);
   await sleep(300);
   const h1 = d.querySelector("h1")?.textContent;
-  const example = [...d.querySelectorAll("button")].find((b) => b.textContent === "Load example");
+  const example = [...d.querySelectorAll("button")].find((b) => b.textContent === "Cargar ejemplo");
   example?.click();
   await sleep(200);
   const plots = d.querySelectorAll("svg[role=img]").length;
   dom.window.close();
-  const ok = errors.length === 0 && h1 === "Vibration Vector Conversion" && plots > 0;
+  const ok = errors.length === 0 && h1 === "Conversión de vectores de vibración" && plots > 0;
   console.log(`${ok ? "OK  " : "FAIL"} ${url}  h1="${h1}" plots=${plots}${errors.length ? " errors=" + errors.join(" | ") : ""}`);
   return ok;
 }

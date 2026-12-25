@@ -7,9 +7,10 @@ import { describe, expect, it } from "vitest";
 import fixtures from "./__fixtures__/engine-cases.json";
 import { calculate as calculateVibration } from "./vibrationEngine";
 import { calculateSinglePlane, calculateTwoPlane, calculateThreePlane, splitWeight } from "./balancingEngine";
+import { calculateInfluence, calculateTolerance } from "./influenceEngine";
 import { calculateCouplingDraw, calculateCouplingTorque, calculateThrustLoading } from "./couplingEngine";
-import type { FrequencyUnit, UnitSystem, VibrationSource } from "../types/vibration";
-import type { PolarVector, Variant } from "../types/balancing";
+import type { Detection, FrequencyUnit, PhaseConvention, UnitSystem, VibrationSource } from "../types/vibration";
+import type { InfluenceInput, PolarVector, ToleranceInput, Variant } from "../types/balancing";
 
 const REL = 1e-3;
 
@@ -53,6 +54,13 @@ describe("vibration vector engine mirrors Python", () => {
         i.source as VibrationSource,
         i.amplitude,
         i.phase,
+        {
+          inputDetection: (i as { input_detection?: Detection }).input_detection ?? null,
+          displacementDetection: (i as { displacement_detection?: Detection }).displacement_detection,
+          velocityDetection: (i as { velocity_detection?: Detection }).velocity_detection,
+          accelerationDetection: (i as { acceleration_detection?: Detection }).acceleration_detection,
+          phaseConvention: (i as { phase_convention?: PhaseConvention }).phase_convention,
+        },
       );
       expectClose(r, output, "vibration");
     });
@@ -143,5 +151,40 @@ describe("coupling engine mirrors Python", () => {
       );
       expectClose(r, output, "thrust");
     });
+  });
+});
+
+describe("influence-coefficient engine mirrors Python", () => {
+  fixtures.influence.forEach(({ input, output }, n) => {
+    it(`influence case ${n}`, () => {
+      const r = calculateInfluence(input as unknown as InfluenceInput);
+      expectClose(r, output, "influence");
+    });
+  });
+
+  fixtures.tolerance.forEach(({ input, output }, n) => {
+    it(`tolerance case ${n}`, () => {
+      expectClose(calculateTolerance(input as unknown as ToleranceInput), output, "tolerance");
+    });
+  });
+
+  it("rejects fewer points than planes and throws on a singular matrix", () => {
+    const v = (magnitude: number, angle: number) => ({ magnitude, angle });
+    expect(
+      calculateInfluence({
+        unit_system: "english", speed_rpm: 3600, planes: [{ radius: 1 }, { radius: 1 }],
+        points: [{ initial: v(1, 0), trial_runs: [v(1, 0), v(1, 0)] }],
+      }),
+    ).toBeNull();
+    expect(() =>
+      calculateInfluence({
+        unit_system: "english", speed_rpm: 3600,
+        planes: [{ radius: 1, trial_weight: 1 }, { radius: 1, trial_weight: 1 }],
+        points: [
+          { initial: v(1, 0), trial_runs: [v(2, 0), v(2, 0)] },
+          { initial: v(1, 90), trial_runs: [v(Math.SQRT2, 45), v(Math.SQRT2, 45)] },
+        ],
+      }),
+    ).toThrow();
   });
 });

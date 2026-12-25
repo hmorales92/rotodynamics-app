@@ -89,5 +89,7 @@ export interface TaperEntry {
 
 export interface InterferenceEntry {
   desc: string;
+  /** Spanish description */
+  es?: string;
   value: number;
 }

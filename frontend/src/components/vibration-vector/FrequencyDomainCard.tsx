@@ -3,10 +3,17 @@ import Card from "../common/Card";
 import FormActions from "../common/FormActions";
 import PolarPlot from "../common/PolarPlot";
 import ConversionSection from "./ConversionSection";
-import { calculate, UNITS } from "../../lib/vibrationEngine";
+import { calculate, unitLabel } from "../../lib/vibrationEngine";
+import { useT, type Translate } from "../../context/language";
+import { quantityLabel } from "./labels";
 import { useUnitSystem } from "../../context/unitSystem";
 import { num, usePersistentForm } from "../../hooks/usePersistentForm";
-import type { FrequencyUnit, VibrationSource, ConversionResult } from "../../types/vibration";
+import type { FrequencyUnit, VibrationSource, ConversionResult, Detection, PhaseConvention } from "../../types/vibration";
+
+export interface VibrationSettings {
+  phaseConvention: PhaseConvention;
+  detection: Record<VibrationSource, Detection>;
+}
 
 const EMPTY = {
   frequency: "",
@@ -30,11 +37,6 @@ const EXAMPLES: Record<FrequencyUnit, Record<string, typeof EMPTY>> = {
 };
 
 const SOURCES: VibrationSource[] = ["displacement", "velocity", "acceleration"];
-const LABEL: Record<VibrationSource, string> = {
-  displacement: "Displacement",
-  velocity: "Velocity",
-  acceleration: "Acceleration",
-};
 const COLORS: Record<VibrationSource, string> = {
   displacement: "#3b82f6",
   velocity: "#22c55e",
@@ -52,42 +54,52 @@ const FORMULAS: Record<string, string> = {
 interface FrequencyDomainCardProps {
   freqUnit: FrequencyUnit;
   title: string;
+  settings: VibrationSettings;
 }
 
-function ampError(s: string): string | null {
+function ampError(s: string, t: Translate): string | null {
   if (s.trim() === "") return null;
   const v = num(s);
-  return Number.isFinite(v) && v >= 0 ? null : "Must be ≥ 0";
+  return Number.isFinite(v) && v >= 0 ? null : t("Debe ser ≥ 0", "Must be ≥ 0");
 }
 
-function phaseError(s: string): string | null {
+function phaseError(s: string, t: Translate): string | null {
   if (s.trim() === "") return null;
   const v = num(s);
-  return Number.isFinite(v) && v >= 0 && v < 360 ? null : "Use 0 to 359.99°";
+  return Number.isFinite(v) && v >= 0 && v < 360 ? null : t("Use 0 a 359.99°", "Use 0 to 359.99°");
 }
 
-export default function FrequencyDomainCard({ freqUnit, title }: FrequencyDomainCardProps) {
+export default function FrequencyDomainCard({ freqUnit, title, settings }: FrequencyDomainCardProps) {
   const { unitSystem } = useUnitSystem();
+  const t = useT();
   const form = usePersistentForm(`vibration:${freqUnit}:${unitSystem}`, EMPTY);
   const v = form.values;
-  const units = UNITS[unitSystem];
+  const det = settings.detection;
+  const opts = {
+    displacementDetection: det.displacement,
+    velocityDetection: det.velocity,
+    accelerationDetection: det.acceleration,
+    phaseConvention: settings.phaseConvention,
+  };
 
   const freq = num(v.frequency);
-  const freqError = v.frequency.trim() !== "" && !(freq > 0) ? "Must be > 0" : null;
+  const freqError = v.frequency.trim() !== "" && !(freq > 0) ? t("Debe ser > 0", "Must be > 0") : null;
 
   const results = {} as Record<VibrationSource, ConversionResult | null>;
   for (const source of SOURCES) {
     const amp = num(v[`${source}Amp`]);
     const ph = num(v[`${source}Phase`]);
     const ok = freq > 0 && amp >= 0 && ph >= 0 && ph < 360;
-    results[source] = ok ? calculate(freq, freqUnit, unitSystem, source, amp, ph) : null;
+    results[source] = ok
+      ? calculate(freq, freqUnit, unitSystem, source, amp, ph, { ...opts, inputDetection: det[source] })
+      : null;
   }
 
   return (
     <Card title={title}>
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <InputField
-          label="Frequency"
+          label={t("Frecuencia", "Frequency")}
           unit={freqUnit.toUpperCase()}
           value={v.frequency}
           onChange={form.set("frequency")}
@@ -107,17 +119,17 @@ export default function FrequencyDomainCard({ freqUnit, title }: FrequencyDomain
           return (
             <ConversionSection
               key={source}
-              label={LABEL[source]}
-              inputUnit={units[source]}
+              label={quantityLabel(source, t)}
+              inputUnit={unitLabel(unitSystem, source, det[source])}
               amplitude={v[`${source}Amp`]}
               phase={v[`${source}Phase`]}
               onAmplitudeChange={form.set(`${source}Amp`)}
               onPhaseChange={form.set(`${source}Phase`)}
-              amplitudeError={ampError(v[`${source}Amp`])}
-              phaseError={phaseError(v[`${source}Phase`])}
+              amplitudeError={ampError(v[`${source}Amp`], t)}
+              phaseError={phaseError(v[`${source}Phase`], t)}
               sourceAlt={r?.[`${source}_alt`] ?? null}
               results={others.map((o) => ({
-                label: LABEL[o],
+                label: quantityLabel(o, t),
                 data: r?.[o] ?? null,
                 alt: r?.[`${o}_alt`] ?? null,
                 formula: FORMULAS[`${source}>${o}`],
@@ -135,11 +147,14 @@ export default function FrequencyDomainCard({ freqUnit, title }: FrequencyDomain
             return (
               <PolarPlot
                 key={source}
-                title={`From ${LABEL[source].toLowerCase()}`}
+                title={t(`Desde ${quantityLabel(source, t).toLowerCase()}`, `From ${quantityLabel(source, t).toLowerCase()}`)}
                 normalize
-                note="Arrows show phase only: the three quantities use different units."
+                note={t(
+                  "Las flechas muestran solo la fase: las tres magnitudes tienen unidades distintas.",
+                  "Arrows show phase only: the three quantities use different units.",
+                )}
                 vectors={SOURCES.map((q) => ({
-                  label: LABEL[q],
+                  label: quantityLabel(q, t),
                   magnitude: r[q].amplitude,
                   angle: r[q].phase,
                   unit: r[q].unit,

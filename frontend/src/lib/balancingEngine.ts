@@ -103,6 +103,14 @@ function conditionIndex(rowMagnitudes: number[][], detMag: number): number {
   return normProduct < 1e-12 ? 0 : detMag / normProduct;
 }
 
+/** RMS over probes of each response column |C_:j| divided by the RMS of |A|. */
+function trialEffect(cols: number[][], aMags: number[]): number[] {
+  const rms = (xs: number[]) => Math.sqrt(xs.reduce((t, x) => t + x * x, 0) / xs.length);
+  const aRms = rms(aMags);
+  if (aRms < 1e-12) return cols.map(() => 0);
+  return cols.map((c) => round4(rms(c) / aRms));
+}
+
 function force(weightGrams: number, radius: number, rpm: number, k: number): number {
   return weightGrams * radius * (rpm / k) ** 2;
 }
@@ -280,6 +288,9 @@ export function calculateTwoPlane(
     condition_index: round4(conditionIndex([[s11M, s12M], [s21M, s22M]], lM)),
     weight_add_keep_trial_1: pv(...polarSubtract(u1M, wa1A, w1M, w1A)),
     weight_add_keep_trial_2: pv(...polarSubtract(u2M, wa2A, w2M, w2A)),
+    ...(([e1, e2]) => ({ trial_effect_1: e1, trial_effect_2: e2 }))(
+      trialEffect([[c11M, c21M], [c12M, c22M]], [a1M, a2M]),
+    ),
   };
 }
 
@@ -431,6 +442,9 @@ export function calculateThreePlane(
     weight_add_keep_trial_1: pv(...polarSubtract(u1M, oppositeAngle(u1A), w1M, w1A)),
     weight_add_keep_trial_2: pv(...polarSubtract(u2M, oppositeAngle(u2A), w2M, w2A)),
     weight_add_keep_trial_3: pv(...polarSubtract(u3M, oppositeAngle(u3A), w3M, w3A)),
+    ...(([e1, e2, e3]) => ({ trial_effect_1: e1, trial_effect_2: e2, trial_effect_3: e3 }))(
+      trialEffect([[c11M, c21M, c31M], [c12M, c22M, c32M], [c13M, c23M, c33M]], [a1M, a2M, a3M]),
+    ),
   };
 }
 

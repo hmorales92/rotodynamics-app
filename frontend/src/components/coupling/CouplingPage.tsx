@@ -2,16 +2,18 @@ import CouplingTorqueCard from "./CouplingTorqueCard";
 import CouplingDrawCard from "./CouplingDrawCard";
 import ThrustLoadingCard from "./ThrustLoadingCard";
 import { usePersistentForm } from "../../hooks/usePersistentForm";
+import { useT } from "../../context/language";
 
 type Tab = "torque" | "draw" | "thrust";
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: "torque", label: "Torque" },
-  { id: "draw", label: "Draw" },
-  { id: "thrust", label: "Thrust Loading" },
-];
 
 export default function CouplingPage() {
+  const tr = useT();
+  const TABS: { id: Tab; label: string }[] = [
+    { id: "torque", label: tr("Torque", "Torque") },
+    { id: "draw", label: tr("Avance", "Draw") },
+    { id: "thrust", label: tr("Carga de empuje", "Thrust Loading") },
+  ];
   const { values, set } = usePersistentForm("coupling:tab", { tab: "torque" });
   const activeTab = (TABS.some((t) => t.id === values.tab) ? values.tab : "torque") as Tab;
 

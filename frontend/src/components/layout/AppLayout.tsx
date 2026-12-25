@@ -3,15 +3,25 @@ import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 
-const PAGE_TITLES: Record<string, string> = {
-  "/vibration-vector": "Vibration Vector Conversion",
-  "/balancing": "Balancing 1 to 3 Planes",
-  "/coupling": "Coupling Draw-Torque & Thrust Load",
-};
+import { useT, type Translate } from "../../context/language";
+
+function pageTitle(pathname: string, t: Translate): string {
+  switch (pathname) {
+    case "/vibration-vector":
+      return t("Conversión de vectores de vibración", "Vibration Vector Conversion");
+    case "/balancing":
+      return t("Balanceo de 1 a N planos", "Balancing 1 to N Planes");
+    case "/coupling":
+      return t("Acople: avance, torque y carga de empuje", "Coupling Draw-Torque & Thrust Load");
+    default:
+      return "Rotodynamics";
+  }
+}
 
 export default function AppLayout() {
   const { pathname } = useLocation();
-  const title = PAGE_TITLES[pathname] ?? "Rotodynamics";
+  const t = useT();
+  const title = pageTitle(pathname, t);
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -26,7 +36,10 @@ export default function AppLayout() {
           <Outlet />
         </main>
         <footer className="px-6 py-3 text-xs text-gray-400 print:hidden">
-          Calculations run in your browser. Inputs are saved on this computer only.
+          {t(
+            "Los cálculos corren en tu navegador. Los datos se guardan solo en este computador.",
+            "Calculations run in your browser. Inputs are saved on this computer only.",
+          )}
         </footer>
       </div>
     </div>

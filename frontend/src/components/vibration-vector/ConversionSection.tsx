@@ -1,6 +1,7 @@
 import InputField from "../common/InputField";
 import ResultField from "../common/ResultField";
 import type { AmplitudePhase } from "../../types/vibration";
+import { useT } from "../../context/language";
 
 export interface ConversionRow {
   label: string;
@@ -44,14 +45,15 @@ export default function ConversionSection({
   sourceAlt,
   results,
 }: ConversionSectionProps) {
+  const t = useT();
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-4 break-inside-avoid">
       <h4 className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">
-        Source: {label}
+        {t("Origen", "Source")}: {label}
       </h4>
       <div className="space-y-2 mb-4">
         <InputField
-          label="Amplitude"
+          label={t("Amplitud", "Amplitude")}
           unit={inputUnit}
           value={amplitude}
           onChange={onAmplitudeChange}
@@ -60,8 +62,8 @@ export default function ConversionSection({
         />
         <AltLine alt={sourceAlt} />
         <InputField
-          label="Phase"
-          unit="deg"
+          label={t("Fase", "Phase")}
+          unit="°"
           value={phase}
           onChange={onPhaseChange}
           min={0}
@@ -73,13 +75,13 @@ export default function ConversionSection({
         {results.map((r) => (
           <div key={r.label} className="space-y-1">
             <ResultField
-              label={`${r.label} Amp`}
+              label={`${r.label} ${t("amp.", "Amp")}`}
               unit={r.data?.unit ?? ""}
               value={r.data?.amplitude ?? null}
               formula={r.formula}
             />
             <AltLine alt={r.alt} />
-            <ResultField label={`${r.label} Phase`} unit="deg" value={r.data?.phase ?? null} decimals={2} />
+            <ResultField label={`${r.label} ${t("fase", "Phase")}`} unit="°" value={r.data?.phase ?? null} decimals={2} />
           </div>
         ))}
       </div>
