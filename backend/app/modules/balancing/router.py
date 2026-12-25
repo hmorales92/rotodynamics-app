@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from app.modules.balancing.engine import (
     calculate_single_plane,
@@ -17,7 +17,24 @@ from app.modules.balancing.models import (
     TwoPlaneResult,
 )
 
+from app.modules.balancing.influence import calculate_influence
+from app.modules.balancing.models import InfluenceInput, InfluenceResult, ToleranceInput, ToleranceResult
+from app.modules.balancing.tolerance import calculate_tolerance
+
 router = APIRouter()
+
+
+@router.post("/influence", response_model=InfluenceResult)
+def influence(body: InfluenceInput) -> InfluenceResult:
+    try:
+        return calculate_influence(body)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.post("/tolerance", response_model=ToleranceResult)
+def tolerance(body: ToleranceInput) -> ToleranceResult:
+    return calculate_tolerance(body)
 
 
 @router.post("/single-plane", response_model=SinglePlaneResult)

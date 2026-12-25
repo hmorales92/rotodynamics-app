@@ -3024,6 +3024,2544 @@
      "unit": "G's pk"
     }
    }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.6569,
+     "phase": 0.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 270.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 1.0226,
+     "phase": 180.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 143.6841,
+     "phase": 0.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 270.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 10.0282,
+     "phase": 180.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.6569,
+     "phase": 75.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 345.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 1.0226,
+     "phase": 255.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 143.6841,
+     "phase": 75.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 345.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 10.0282,
+     "phase": 255.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.6569,
+     "phase": 300.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 210.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 1.0226,
+     "phase": 120.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 143.6841,
+     "phase": 300.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 210.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 10.0282,
+     "phase": 120.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 1.4142,
+     "phase": 0.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 90.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.5113,
+     "phase": 180.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 35.921,
+     "phase": 0.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 90.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 5.0141,
+     "phase": 180.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 1.4142,
+     "phase": 75.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 165.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.5113,
+     "phase": 255.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 35.921,
+     "phase": 75.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 165.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 5.0141,
+     "phase": 255.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 1.4142,
+     "phase": 300.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 30.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.5113,
+     "phase": 120.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 35.921,
+     "phase": 300.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 30.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 5.0141,
+     "phase": 120.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 8.0,
+     "phase": 0.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 90.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 1.0226,
+     "phase": 180.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 203.2,
+     "phase": 0.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 90.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 10.0282,
+     "phase": 180.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 8.0,
+     "phase": 75.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 165.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 1.0226,
+     "phase": 255.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 203.2,
+     "phase": 75.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 165.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 10.0282,
+     "phase": 255.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 8.0,
+     "phase": 300.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 30.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 1.0226,
+     "phase": 120.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 203.2,
+     "phase": 300.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 31.9186,
+     "phase": 30.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 10.0282,
+     "phase": 120.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 18.0063,
+     "phase": 90.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 3.2552,
+     "phase": 270.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 457.3609,
+     "phase": 90.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 0.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 31.9225,
+     "phase": 270.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 18.0063,
+     "phase": 165.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 3.2552,
+     "phase": 345.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 457.3609,
+     "phase": 165.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 75.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 31.9225,
+     "phase": 345.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 18.0063,
+     "phase": 30.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 3.2552,
+     "phase": 210.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 457.3609,
+     "phase": 30.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 300.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 31.9225,
+     "phase": 210.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 4.5016,
+     "phase": 270.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 1.6276,
+     "phase": 90.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 114.3402,
+     "phase": 270.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 0.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 15.9613,
+     "phase": 90.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 4.5016,
+     "phase": 345.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 1.6276,
+     "phase": 165.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 114.3402,
+     "phase": 345.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 75.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 15.9613,
+     "phase": 165.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 4.5016,
+     "phase": 210.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 1.6276,
+     "phase": 30.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 114.3402,
+     "phase": 210.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 300.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 15.9613,
+     "phase": 30.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 25.4648,
+     "phase": 270.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 3.2552,
+     "phase": 90.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 646.8059,
+     "phase": 270.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 0.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 31.9225,
+     "phase": 90.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 25.4648,
+     "phase": 345.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 3.2552,
+     "phase": 165.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 646.8059,
+     "phase": 345.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 75.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 31.9225,
+     "phase": 165.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 25.4648,
+     "phase": 210.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 3.2552,
+     "phase": 30.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 646.8059,
+     "phase": 210.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 101.6,
+     "phase": 300.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 31.9225,
+     "phase": 30.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 22.1274,
+     "phase": 180.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 90.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 562.0354,
+     "phase": 180.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 90.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 39.2264,
+     "phase": 0.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 22.1274,
+     "phase": 255.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 165.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 562.0354,
+     "phase": 255.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 165.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 39.2264,
+     "phase": 75.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 22.1274,
+     "phase": 120.0,
+     "unit": "Mils pk"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 30.0,
+     "unit": "IPS rms"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "G's rms"
+    },
+    "displacement_alt": {
+     "amplitude": 562.0354,
+     "phase": 120.0,
+     "unit": "µm pk"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 30.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 39.2264,
+     "phase": 300.0,
+     "unit": "m/s² rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.5318,
+     "phase": 180.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 270.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 2.0,
+     "phase": 0.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 140.5088,
+     "phase": 180.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 270.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 19.6132,
+     "phase": 0.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.5318,
+     "phase": 255.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 345.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 2.0,
+     "phase": 75.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 140.5088,
+     "phase": 255.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 345.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 19.6132,
+     "phase": 75.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.5318,
+     "phase": 120.0,
+     "unit": "Mils rms"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 210.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration": {
+     "amplitude": 2.0,
+     "phase": 300.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 140.5088,
+     "phase": 120.0,
+     "unit": "µm rms"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 210.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 19.6132,
+     "phase": 300.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 31.2928,
+     "phase": 180.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 270.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 794.838,
+     "phase": 180.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 270.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 39.2264,
+     "phase": 0.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 31.2928,
+     "phase": 255.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 345.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 794.838,
+     "phase": 255.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 345.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 39.2264,
+     "phase": 75.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "english",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 31.2928,
+     "phase": 120.0,
+     "unit": "Mils p-p"
+    },
+    "velocity": {
+     "amplitude": 4.9152,
+     "phase": 210.0,
+     "unit": "IPS pk"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "G's pk"
+    },
+    "displacement_alt": {
+     "amplitude": 794.838,
+     "phase": 120.0,
+     "unit": "µm p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 124.8461,
+     "phase": 210.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 39.2264,
+     "phase": 300.0,
+     "unit": "m/s² pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.6569,
+     "phase": 0.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 270.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 0.3948,
+     "phase": 180.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 0.2227,
+     "phase": 0.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 270.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0403,
+     "phase": 180.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.6569,
+     "phase": 75.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 345.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 0.3948,
+     "phase": 255.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 0.2227,
+     "phase": 75.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 345.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0403,
+     "phase": 255.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 5.6569,
+     "phase": 300.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 210.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 0.3948,
+     "phase": 120.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 0.2227,
+     "phase": 300.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 210.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0403,
+     "phase": 120.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 1.4142,
+     "phase": 0.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 90.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.1974,
+     "phase": 180.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.0557,
+     "phase": 0.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 90.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0201,
+     "phase": 180.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 1.4142,
+     "phase": 75.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 165.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.1974,
+     "phase": 255.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.0557,
+     "phase": 75.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 165.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0201,
+     "phase": 255.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 1.4142,
+     "phase": 300.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 30.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.1974,
+     "phase": 120.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.0557,
+     "phase": 300.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 30.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0201,
+     "phase": 120.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 8.0,
+     "phase": 0.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 90.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 0.3948,
+     "phase": 180.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.315,
+     "phase": 0.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 90.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0403,
+     "phase": 180.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 8.0,
+     "phase": 75.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 165.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 0.3948,
+     "phase": 255.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.315,
+     "phase": 75.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 165.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0403,
+     "phase": 255.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "displacement",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 8.0,
+     "phase": 300.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 1.2566,
+     "phase": 30.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 0.3948,
+     "phase": 120.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.315,
+     "phase": 300.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.0495,
+     "phase": 30.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0403,
+     "phase": 120.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 18.0063,
+     "phase": 90.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 1.2566,
+     "phase": 270.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 0.7089,
+     "phase": 90.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 0.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.1281,
+     "phase": 270.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 18.0063,
+     "phase": 165.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 1.2566,
+     "phase": 345.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 0.7089,
+     "phase": 165.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 75.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.1281,
+     "phase": 345.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 18.0063,
+     "phase": 30.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 1.2566,
+     "phase": 210.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 0.7089,
+     "phase": 30.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 300.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.1281,
+     "phase": 210.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 4.5016,
+     "phase": 270.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.6283,
+     "phase": 90.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.1772,
+     "phase": 270.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 0.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0641,
+     "phase": 90.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 4.5016,
+     "phase": 345.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.6283,
+     "phase": 165.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.1772,
+     "phase": 345.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 75.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0641,
+     "phase": 165.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 4.5016,
+     "phase": 210.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 0.6283,
+     "phase": 30.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.1772,
+     "phase": 210.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 300.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.0641,
+     "phase": 30.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 25.4648,
+     "phase": 270.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 1.2566,
+     "phase": 90.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 1.0026,
+     "phase": 270.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 0.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.1281,
+     "phase": 90.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 25.4648,
+     "phase": 345.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 1.2566,
+     "phase": 165.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 1.0026,
+     "phase": 345.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 75.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.1281,
+     "phase": 165.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "velocity",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 25.4648,
+     "phase": 210.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 1.2566,
+     "phase": 30.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 1.0026,
+     "phase": 210.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.1575,
+     "phase": 300.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.1281,
+     "phase": 30.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 57.3164,
+     "phase": 180.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 90.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 2.2566,
+     "phase": 180.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 90.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.4079,
+     "phase": 0.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 57.3164,
+     "phase": 255.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 165.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 2.2566,
+     "phase": 255.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 165.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.4079,
+     "phase": 75.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "rms",
+    "displacement_detection": "pk",
+    "velocity_detection": "rms",
+    "acceleration_detection": "rms",
+    "phase_convention": "lag"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 57.3164,
+     "phase": 120.0,
+     "unit": "µm pk"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 30.0,
+     "unit": "mm/s rms"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "m/s² rms"
+    },
+    "displacement_alt": {
+     "amplitude": 2.2566,
+     "phase": 120.0,
+     "unit": "Mils pk"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 30.0,
+     "unit": "IPS rms"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.4079,
+     "phase": 300.0,
+     "unit": "G's rms"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 14.3291,
+     "phase": 180.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 270.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 2.0,
+     "phase": 0.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.5641,
+     "phase": 180.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 270.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.2039,
+     "phase": 0.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 14.3291,
+     "phase": 255.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 345.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 2.0,
+     "phase": 75.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.5641,
+     "phase": 255.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 345.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.2039,
+     "phase": 75.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pp",
+    "displacement_detection": "rms",
+    "velocity_detection": "pp",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 14.3291,
+     "phase": 120.0,
+     "unit": "µm rms"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 210.0,
+     "unit": "mm/s p-p"
+    },
+    "acceleration": {
+     "amplitude": 2.0,
+     "phase": 300.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 0.5641,
+     "phase": 120.0,
+     "unit": "Mils rms"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 210.0,
+     "unit": "IPS p-p"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.2039,
+     "phase": 300.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 0.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 81.0576,
+     "phase": 180.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 270.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 0.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 3.1912,
+     "phase": 180.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 270.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.4079,
+     "phase": 0.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 75.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 81.0576,
+     "phase": 255.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 345.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 75.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 3.1912,
+     "phase": 255.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 345.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.4079,
+     "phase": 75.0,
+     "unit": "G's pk"
+    }
+   }
+  },
+  {
+   "input": {
+    "frequency": 50.0,
+    "frequency_unit": "hz",
+    "unit_system": "metric",
+    "source": "acceleration",
+    "amplitude": 4.0,
+    "phase": 300.0,
+    "input_detection": "pk",
+    "displacement_detection": "pp",
+    "velocity_detection": "pk",
+    "acceleration_detection": "pk",
+    "phase_convention": "lead"
+   },
+   "output": {
+    "displacement": {
+     "amplitude": 81.0576,
+     "phase": 120.0,
+     "unit": "µm p-p"
+    },
+    "velocity": {
+     "amplitude": 12.7328,
+     "phase": 210.0,
+     "unit": "mm/s pk"
+    },
+    "acceleration": {
+     "amplitude": 4.0,
+     "phase": 300.0,
+     "unit": "m/s² pk"
+    },
+    "displacement_alt": {
+     "amplitude": 3.1912,
+     "phase": 120.0,
+     "unit": "Mils p-p"
+    },
+    "velocity_alt": {
+     "amplitude": 0.5013,
+     "phase": 210.0,
+     "unit": "IPS pk"
+    },
+    "acceleration_alt": {
+     "amplitude": 0.4079,
+     "phase": 300.0,
+     "unit": "G's pk"
+    }
+   }
   }
  ],
  "single_plane": [
@@ -3336,7 +5874,9 @@
     "weight_add_keep_trial_2": {
      "magnitude": 12.1911,
      "angle": 275.18
-    }
+    },
+    "trial_effect_1": 0.8571,
+    "trial_effect_2": 0.7161
    }
   },
   {
@@ -3469,7 +6009,9 @@
     "weight_add_keep_trial_2": {
      "magnitude": 12.1911,
      "angle": 275.18
-    }
+    },
+    "trial_effect_1": 0.8571,
+    "trial_effect_2": 1.0095
    }
   },
   {
@@ -3602,7 +6144,9 @@
     "weight_add_keep_trial_2": {
      "magnitude": 15.21,
      "angle": 247.05
-    }
+    },
+    "trial_effect_1": 1.0095,
+    "trial_effect_2": 0.7161
    }
   },
   {
@@ -3735,7 +6279,9 @@
     "weight_add_keep_trial_2": {
      "magnitude": 18.2867,
      "angle": 95.18
-    }
+    },
+    "trial_effect_1": 0.8571,
+    "trial_effect_2": 0.7161
    }
   }
  ],
@@ -3906,7 +6452,10 @@
     "weight_add_keep_trial_3": {
      "magnitude": 20.439,
      "angle": 226.52
-    }
+    },
+    "trial_effect_1": 0.8351,
+    "trial_effect_2": 0.5549,
+    "trial_effect_3": 0.8059
    }
   },
   {
@@ -4075,7 +6624,10 @@
     "weight_add_keep_trial_3": {
      "magnitude": 59.9181,
      "angle": 23.57
-    }
+    },
+    "trial_effect_1": 0.4184,
+    "trial_effect_2": 0.5124,
+    "trial_effect_3": 0.399
    }
   }
  ],
@@ -4142,6 +6694,930 @@
     "hole_2": 3,
     "hole_2_angle": 180.0,
     "weight_2": 0.0
+   }
+  }
+ ],
+ "influence": [
+  {
+   "input": {
+    "unit_system": "english",
+    "speed_rpm": 3600,
+    "rotor_weight": 1000.0,
+    "planes": [
+     {
+      "radius": 6.0,
+      "trial_weight": 10.0,
+      "trial_angle": 0.0
+     },
+     {
+      "radius": 8.0,
+      "trial_weight": 8.0,
+      "trial_angle": 90.0
+     }
+    ],
+    "points": [
+     {
+      "label": "P1",
+      "slow_roll": {
+       "magnitude": 0.2,
+       "angle": 10
+      },
+      "initial": {
+       "magnitude": 3,
+       "angle": 30
+      },
+      "trial_runs": [
+       {
+        "magnitude": 5,
+        "angle": 60
+       },
+       {
+        "magnitude": 4,
+        "angle": 45
+       }
+      ],
+      "weight": 1.0
+     },
+     {
+      "label": "P2",
+      "slow_roll": {
+       "magnitude": 0.3,
+       "angle": 200
+      },
+      "initial": {
+       "magnitude": 2.5,
+       "angle": 120
+      },
+      "trial_runs": [
+       {
+        "magnitude": 3,
+        "angle": 150
+       },
+       {
+        "magnitude": 4.5,
+        "angle": 100
+       }
+      ],
+      "weight": 1.0
+     }
+    ]
+   },
+   "output": {
+    "exact": true,
+    "coefficients": [
+     [
+      {
+       "magnitude": 0.2832,
+       "angle": 91.98
+      },
+      {
+       "magnitude": 0.1685,
+       "angle": 350.16
+      }
+     ],
+     [
+      {
+       "magnitude": 0.1503,
+       "angle": 206.26
+      },
+      {
+       "magnitude": 0.2893,
+       "angle": 348.32
+      }
+     ]
+    ],
+    "initial_compensated": [
+     {
+      "magnitude": 2.8129,
+      "angle": 31.39
+     },
+     {
+      "magnitude": 2.4657,
+      "angle": 113.12
+     }
+    ],
+    "trial_effect": [
+     0.8571,
+     0.7161
+    ],
+    "correction": [
+     {
+      "magnitude": 9.0933,
+      "angle": 104.85
+     },
+     {
+      "magnitude": 4.2851,
+      "angle": 284.89
+     }
+    ],
+    "unbalance": [
+     {
+      "magnitude": 9.0933,
+      "angle": 284.85
+     },
+     {
+      "magnitude": 4.2851,
+      "angle": 104.89
+     }
+    ],
+    "correction_keep_trial": [
+     {
+      "magnitude": 15.1429,
+      "angle": 144.52
+     },
+     {
+      "magnitude": 12.1911,
+      "angle": 275.18
+     }
+    ],
+    "predicted_residual": [
+     {
+      "magnitude": 0.0,
+      "angle": 0.0
+     },
+     {
+      "magnitude": 0.0,
+      "angle": 0.0
+     }
+    ],
+    "initial_rms": 2.645,
+    "predicted_rms": 0.0,
+    "condition_index": 0.8926,
+    "force": [
+     44.1933,
+     27.7678
+    ],
+    "force_ratio": [
+     0.0442,
+     0.0278
+    ],
+    "unbalance_moment": [
+     54.5596,
+     34.2812
+    ],
+    "tolerance": null,
+    "measured_residual": null,
+    "measured_rms": null,
+    "trim_correction": null,
+    "residual_moment": null
+   }
+  },
+  {
+   "input": {
+    "unit_system": "english",
+    "speed_rpm": 3600,
+    "rotor_weight": 2400.0,
+    "trial_mode": "cumulative",
+    "max_speed_rpm": 3780,
+    "iso_grade": 2.5,
+    "planes": [
+     {
+      "radius": 9.0,
+      "trial_weight": 20.0,
+      "trial_angle": 45.0,
+      "journal_load": 1200.0
+     },
+     {
+      "radius": 9.0,
+      "trial_weight": -15.0,
+      "trial_angle": 200.0,
+      "journal_load": 1200.0
+     }
+    ],
+    "points": [
+     {
+      "label": "P1",
+      "slow_roll": {
+       "magnitude": 0.3,
+       "angle": 15
+      },
+      "initial": {
+       "magnitude": 4.1,
+       "angle": 80
+      },
+      "trial_runs": [
+       {
+        "magnitude": 5.9,
+        "angle": 120
+       },
+       {
+        "magnitude": 4.4,
+        "angle": 160
+       }
+      ],
+      "weight": 1.0,
+      "residual": {
+       "magnitude": 1.1,
+       "angle": 300
+      }
+     },
+     {
+      "label": "P2",
+      "slow_roll": {
+       "magnitude": 0.2,
+       "angle": 105
+      },
+      "initial": {
+       "magnitude": 3.7,
+       "angle": 170
+      },
+      "trial_runs": [
+       {
+        "magnitude": 5.1,
+        "angle": 215
+       },
+       {
+        "magnitude": 4.0,
+        "angle": 240
+       }
+      ],
+      "weight": 1.0,
+      "residual": {
+       "magnitude": 0.9,
+       "angle": 20
+      }
+     },
+     {
+      "label": "P3",
+      "slow_roll": {
+       "magnitude": 0.25,
+       "angle": 30
+      },
+      "initial": {
+       "magnitude": 2.9,
+       "angle": 300
+      },
+      "trial_runs": [
+       {
+        "magnitude": 3.6,
+        "angle": 330
+       },
+       {
+        "magnitude": 4.8,
+        "angle": 10
+       }
+      ],
+      "weight": 1.0,
+      "residual": {
+       "magnitude": 0.7,
+       "angle": 100
+      }
+     },
+     {
+      "label": "P4",
+      "slow_roll": {
+       "magnitude": 0.1,
+       "angle": 120
+      },
+      "initial": {
+       "magnitude": 2.6,
+       "angle": 30
+      },
+      "trial_runs": [
+       {
+        "magnitude": 3.3,
+        "angle": 60
+       },
+       {
+        "magnitude": 4.1,
+        "angle": 95
+       }
+      ],
+      "weight": 0.5,
+      "residual": {
+       "magnitude": 0.8,
+       "angle": 190
+      }
+     }
+    ]
+   },
+   "output": {
+    "exact": false,
+    "coefficients": [
+     [
+      {
+       "magnitude": 0.1908,
+       "angle": 118.69
+      },
+      {
+       "magnitude": 0.253,
+       "angle": 231.81
+      }
+     ],
+     [
+      {
+       "magnitude": 0.1804,
+       "angle": 216.49
+      },
+      {
+       "magnitude": 0.1496,
+       "angle": 326.1
+      }
+     ],
+     [
+      {
+       "magnitude": 0.0907,
+       "angle": 338.1
+      },
+      {
+       "magnitude": 0.2058,
+       "angle": 38.57
+      }
+     ],
+     [
+      {
+       "magnitude": 0.0835,
+       "angle": 66.12
+      },
+      {
+       "magnitude": 0.1568,
+       "angle": 128.57
+      }
+     ]
+    ],
+    "initial_compensated": [
+     {
+      "magnitude": 3.9825,
+      "angle": 83.91
+     },
+     {
+      "magnitude": 3.62,
+      "angle": 172.87
+     },
+     {
+      "magnitude": 2.9108,
+      "angle": 295.07
+     },
+     {
+      "magnitude": 2.6019,
+      "angle": 27.8
+     }
+    ],
+    "trial_effect": [
+     0.8724,
+     0.8833
+    ],
+    "correction": [
+     {
+      "magnitude": 19.4502,
+      "angle": 120.47
+     },
+     {
+      "magnitude": 6.6572,
+      "angle": 101.09
+     }
+    ],
+    "unbalance": [
+     {
+      "magnitude": 19.4502,
+      "angle": 300.47
+     },
+     {
+      "magnitude": 6.6572,
+      "angle": 281.09
+     }
+    ],
+    "correction_keep_trial": [
+     {
+      "magnitude": 24.1469,
+      "angle": 173.77
+     },
+     {
+      "magnitude": 15.4393,
+      "angle": 174.79
+     }
+    ],
+    "predicted_residual": [
+     {
+      "magnitude": 0.0198,
+      "angle": 20.8
+     },
+     {
+      "magnitude": 0.0232,
+      "angle": 344.44
+     },
+     {
+      "magnitude": 0.0735,
+      "angle": 184.81
+     },
+     {
+      "magnitude": 0.2317,
+      "angle": 86.92
+     }
+    ],
+    "initial_rms": 3.3244,
+    "predicted_rms": 0.1225,
+    "condition_index": 0.4862,
+    "force": [
+     141.7917,
+     48.5308
+    ],
+    "force_ratio": [
+     0.0591,
+     0.0202
+    ],
+    "unbalance_moment": [
+     175.0515,
+     59.9146
+    ],
+    "tolerance": [
+     {
+      "api": 35.9994,
+      "iso": 135.3421,
+      "api_grams": 3.9999,
+      "iso_grams": 15.038
+     },
+     {
+      "api": 35.9994,
+      "iso": 135.3421,
+      "api_grams": 3.9999,
+      "iso_grams": 15.038
+     }
+    ],
+    "measured_residual": [
+     {
+      "magnitude": 1.0626,
+      "angle": 284.18
+     },
+     {
+      "magnitude": 0.9048,
+      "angle": 7.28
+     },
+     {
+      "magnitude": 0.6579,
+      "angle": 120.92
+     },
+     {
+      "magnitude": 0.7715,
+      "angle": 197.0
+     }
+    ],
+    "measured_rms": 0.8625,
+    "trim_correction": [
+     {
+      "magnitude": 3.6725,
+      "angle": 318.37
+     },
+     {
+      "magnitude": 1.9966,
+      "angle": 262.06
+     }
+    ],
+    "residual_moment": [
+     33.0527,
+     17.9693
+    ]
+   }
+  },
+  {
+   "input": {
+    "unit_system": "metric",
+    "speed_rpm": 3000,
+    "rotor_weight": 900.0,
+    "phase_convention": "lag",
+    "weight_angle_direction": "with",
+    "planes": [
+     {
+      "radius": 150.0,
+      "trial_weight": 20.0,
+      "trial_angle": 0.0
+     },
+     {
+      "radius": 200.0,
+      "trial_weight": -15.0,
+      "trial_angle": 120.0
+     },
+     {
+      "radius": 120.0,
+      "trial_weight": 25.0,
+      "trial_angle": 240.0,
+      "journal_load": 300.0
+     }
+    ],
+    "iso_grade": 1.0,
+    "points": [
+     {
+      "label": "P1",
+      "slow_roll": {
+       "magnitude": 5,
+       "angle": 20
+      },
+      "initial": {
+       "magnitude": 60,
+       "angle": 80
+      },
+      "trial_runs": [
+       {
+        "magnitude": 90,
+        "angle": 100
+       },
+       {
+        "magnitude": 66,
+        "angle": 70
+       },
+       {
+        "magnitude": 62,
+        "angle": 85
+       }
+      ],
+      "weight": 1.0
+     },
+     {
+      "label": "P2",
+      "slow_roll": {
+       "magnitude": 4,
+       "angle": 100
+      },
+      "initial": {
+       "magnitude": 45,
+       "angle": 200
+      },
+      "trial_runs": [
+       {
+        "magnitude": 50,
+        "angle": 210
+       },
+       {
+        "magnitude": 80,
+        "angle": 230
+       },
+       {
+        "magnitude": 48,
+        "angle": 190
+       }
+      ],
+      "weight": 1.0
+     },
+     {
+      "label": "P3",
+      "slow_roll": {
+       "magnitude": 6,
+       "angle": 330
+      },
+      "initial": {
+       "magnitude": 70,
+       "angle": 300
+      },
+      "trial_runs": [
+       {
+        "magnitude": 72,
+        "angle": 305
+       },
+       {
+        "magnitude": 75,
+        "angle": 290
+       },
+       {
+        "magnitude": 95,
+        "angle": 320
+       }
+      ],
+      "weight": 1.0
+     }
+    ]
+   },
+   "output": {
+    "exact": true,
+    "coefficients": [
+     [
+      {
+       "magnitude": 1.9693,
+       "angle": 131.4
+      },
+      {
+       "magnitude": 0.8335,
+       "angle": 313.56
+      },
+      {
+       "magnitude": 0.2274,
+       "angle": 31.92
+      }
+     ],
+     [
+      {
+       "magnitude": 0.4831,
+       "angle": 263.97
+      },
+      {
+       "magnitude": 3.1196,
+       "angle": 198.74
+      },
+      {
+       "magnitude": 0.3456,
+       "angle": 5.24
+      }
+     ],
+     [
+      {
+       "magnitude": 0.3254,
+       "angle": 14.62
+      },
+      {
+       "magnitude": 0.9056,
+       "angle": 166.51
+      },
+      {
+       "magnitude": 1.5111,
+       "angle": 239.33
+      }
+     ]
+    ],
+    "initial_compensated": [
+     {
+      "magnitude": 57.6628,
+      "angle": 84.31
+     },
+     {
+      "magnitude": 45.8641,
+      "angle": 204.93
+     },
+     {
+      "magnitude": 64.8733,
+      "angle": 297.35
+     }
+    ],
+    "trial_effect": [
+     0.4184,
+     0.5124,
+     0.399
+    ],
+    "correction": [
+     {
+      "magnitude": 27.6201,
+      "angle": 217.89
+     },
+     {
+      "magnitude": 14.2316,
+      "angle": 166.99
+     },
+     {
+      "magnitude": 42.4834,
+      "angle": 116.89
+     }
+    ],
+    "unbalance": [
+     {
+      "magnitude": 27.6201,
+      "angle": 37.89
+     },
+     {
+      "magnitude": 14.2316,
+      "angle": 346.99
+     },
+     {
+      "magnitude": 42.4834,
+      "angle": 296.89
+     }
+    ],
+    "correction_keep_trial": [
+     {
+      "magnitude": 45.1087,
+      "angle": 202.09
+     },
+     {
+      "magnitude": 26.81,
+      "angle": 142.84
+     },
+     {
+      "magnitude": 59.9181,
+      "angle": 96.43
+     }
+    ],
+    "predicted_residual": [
+     {
+      "magnitude": 0.0,
+      "angle": 0.0
+     },
+     {
+      "magnitude": 0.0,
+      "angle": 0.0
+     },
+     {
+      "magnitude": 0.0,
+      "angle": 0.0
+     }
+    ],
+    "initial_rms": 56.6776,
+    "predicted_rms": 0.0,
+    "condition_index": 0.861,
+    "force": [
+     41.7077,
+     28.6538,
+     51.3216
+    ],
+    "force_ratio": [
+     0.0463,
+     0.0318,
+     0.057
+    ],
+    "unbalance_moment": [
+     4143.0141,
+     2846.3101,
+     5098.0024
+    ],
+    "tolerance": [
+     {
+      "api": null,
+      "iso": null,
+      "api_grams": null,
+      "iso_grams": null
+     },
+     {
+      "api": null,
+      "iso": null,
+      "api_grams": null,
+      "iso_grams": null
+     },
+     {
+      "api": 635.0,
+      "iso": 954.9297,
+      "api_grams": 5.2917,
+      "iso_grams": 7.9577
+     }
+    ],
+    "measured_residual": null,
+    "measured_rms": null,
+    "trim_correction": null,
+    "residual_moment": null
+   }
+  },
+  {
+   "input": {
+    "unit_system": "metric",
+    "speed_rpm": 1500,
+    "phase_convention": "lead",
+    "weight_angle_direction": "with",
+    "planes": [
+     {
+      "radius": 300.0
+     }
+    ],
+    "points": [
+     {
+      "label": "P1",
+      "slow_roll": {
+       "magnitude": 2,
+       "angle": 0
+      },
+      "initial": {
+       "magnitude": 55,
+       "angle": 140
+      },
+      "trial_runs": [],
+      "weight": 1.0
+     },
+     {
+      "label": "P2",
+      "slow_roll": {
+       "magnitude": 1,
+       "angle": 90
+      },
+      "initial": {
+       "magnitude": 40,
+       "angle": 230
+      },
+      "trial_runs": [],
+      "weight": 1.0
+     }
+    ],
+    "coefficients": [
+     [
+      {
+       "magnitude": 1.8,
+       "angle": 300.0
+      }
+     ],
+     [
+      {
+       "magnitude": 1.2,
+       "angle": 20.0
+      }
+     ]
+    ]
+   },
+   "output": {
+    "exact": false,
+    "coefficients": [
+     [
+      {
+       "magnitude": 1.8,
+       "angle": 300.0
+      }
+     ],
+     [
+      {
+       "magnitude": 1.2,
+       "angle": 20.0
+      }
+     ]
+    ],
+    "initial_compensated": [
+     {
+      "magnitude": 56.5467,
+      "angle": 141.3
+     },
+     {
+      "magnitude": 40.7711,
+      "angle": 230.9
+     }
+    ],
+    "trial_effect": null,
+    "correction": [
+     {
+      "magnitude": 32.1038,
+      "angle": 24.42
+     }
+    ],
+    "unbalance": [
+     {
+      "magnitude": 32.1038,
+      "angle": 204.42
+     }
+    ],
+    "correction_keep_trial": null,
+    "predicted_residual": [
+     {
+      "magnitude": 3.3441,
+      "angle": 31.1
+     },
+     {
+      "magnitude": 5.0162,
+      "angle": 291.1
+     }
+    ],
+    "initial_rms": 49.2941,
+    "predicted_rms": 4.2629,
+    "condition_index": 1.0,
+    "force": [
+     24.2392
+    ],
+    "force_ratio": null,
+    "unbalance_moment": [
+     9631.1476
+    ],
+    "tolerance": null,
+    "measured_residual": null,
+    "measured_rms": null,
+    "trim_correction": null,
+    "residual_moment": null
+   }
+  }
+ ],
+ "tolerance": [
+  {
+   "input": {
+    "unit_system": "english",
+    "max_speed_rpm": 10000,
+    "journal_load": 1000.0,
+    "radius": 5.0,
+    "iso_grade": 2.5
+   },
+   "output": {
+    "api_moment": 11.3398,
+    "api_grams": 2.268,
+    "api_oz_in": 0.4,
+    "iso_moment": 42.6328,
+    "iso_grams": 8.5266,
+    "trial_weight": 3.2,
+    "trial_force": 100.0
+   }
+  },
+  {
+   "input": {
+    "unit_system": "english",
+    "max_speed_rpm": 3600,
+    "journal_load": 850.0,
+    "radius": 12.0,
+    "iso_grade": 1.0,
+    "trial_force_fraction": 0.05,
+    "trial_speed_rpm": 1800
+   },
+   "output": {
+    "api_moment": 26.7745,
+    "api_grams": 2.2312,
+    "api_oz_in": 0.9444,
+    "iso_moment": 40.2643,
+    "iso_grams": 3.3554,
+    "trial_weight": 17.4897,
+    "trial_force": 42.5
+   }
+  },
+  {
+   "input": {
+    "unit_system": "metric",
+    "max_speed_rpm": 3000,
+    "journal_load": 1000.0,
+    "radius": 200.0,
+    "iso_grade": 6.3
+   },
+   "output": {
+    "api_moment": 2116.6667,
+    "api_grams": 10.5833,
+    "api_oz_in": null,
+    "iso_moment": 20053.5228,
+    "iso_grams": 100.2676,
+    "trial_weight": 49.6672,
+    "trial_force": 100.0
    }
   }
  ],

@@ -1,3 +1,5 @@
+import math
+
 from app.modules.vibration_vector.constants import CONSTANTS, UNIT_FACTORS
 from app.modules.vibration_vector.models import (
     AmplitudePhase,
@@ -55,22 +57,51 @@ def phase_sub_90(angle: float) -> float:
 # Unit labels
 # ---------------------------------------------------------------------------
 
+BASE_UNITS = {
+    "english": {"displacement": "Mils", "velocity": "IPS", "acceleration": "G's"},
+    "metric": {"displacement": "µm", "velocity": "mm/s", "acceleration": "m/s²"},
+}
+DETECTION_LABEL = {"pp": "p-p", "pk": "pk", "rms": "rms"}
+
+# The conversion constants work with displacement p-p and velocity/acceleration pk
+STANDARD_DETECTION = {"displacement": "pp", "velocity": "pk", "acceleration": "pk"}
+
+# Peak value = reading * factor (pure sine wave)
+TO_PEAK = {"pk": 1.0, "pp": 0.5, "rms": math.sqrt(2.0)}
+
+
+def change_detection(value: float, from_det: str, to_det: str) -> float:
+    """Convert an amplitude between peak, peak-to-peak and RMS (sine wave)."""
+    return value * TO_PEAK[from_det] / TO_PEAK[to_det]
+
+
+def unit_label(unit_system: str, quantity: str, detection: str) -> str:
+    return f"{BASE_UNITS[unit_system][quantity]} {DETECTION_LABEL[detection]}"
+
+
+# Default labels (usual detections), kept for reference
 UNITS = {
-    # Displacement is peak-to-peak; velocity and acceleration are peak (0-pk)
-    "english": {"displacement": "Mils p-p", "velocity": "IPS pk", "acceleration": "G's pk"},
-    "metric": {"displacement": "µm p-p", "velocity": "mm/s pk", "acceleration": "m/s² pk"},
+    sys: {q: unit_label(sys, q, STANDARD_DETECTION[q]) for q in STANDARD_DETECTION}
+    for sys in BASE_UNITS
 }
 
 # ---------------------------------------------------------------------------
 # Orchestrator
 # ---------------------------------------------------------------------------
 
+def _mirror(angle: float) -> float:
+    """Lead <-> lag phase: angle -> 360 - angle (0 stays 0)."""
+    return (360.0 - angle) % 360.0
+
+
 def calculate(inp: VibrationInput) -> ConversionResult:
     k = CONSTANTS[(inp.unit_system, inp.frequency_unit)]
     k_dv, k_da, k_va = k["dv"], k["da"], k["va"]
     f = inp.frequency
-    amp = inp.amplitude
-    ph = inp.phase
+    std = STANDARD_DETECTION[inp.source]
+    amp = change_detection(inp.amplitude, inp.input_detection or std, std)
+    lead = inp.phase_convention == "lead"
+    ph = _mirror(inp.phase) if lead else inp.phase
 
     if inp.source == "displacement":
         d_amp, d_ph = amp, ph
@@ -91,9 +122,18 @@ def calculate(inp: VibrationInput) -> ConversionResult:
         v_amp = accel_to_vel(f, amp, k_va)
         v_ph = phase_sub_90(ph)
 
-    units = UNITS[inp.unit_system]
+    if lead:
+        d_ph, v_ph, a_ph = _mirror(d_ph), _mirror(v_ph), _mirror(a_ph)
+
+    det = {"displacement": inp.displacement_detection, "velocity": inp.velocity_detection,
+           "acceleration": inp.acceleration_detection}
+    d_amp = change_detection(d_amp, "pp", det["displacement"])
+    v_amp = change_detection(v_amp, "pk", det["velocity"])
+    a_amp = change_detection(a_amp, "pk", det["acceleration"])
+
     alt_sys = "metric" if inp.unit_system == "english" else "english"
-    alt_units = UNITS[alt_sys]
+    units = {q: unit_label(inp.unit_system, q, det[q]) for q in det}
+    alt_units = {q: unit_label(alt_sys, q, det[q]) for q in det}
 
     # Alternate unit conversions
     if inp.unit_system == "english":

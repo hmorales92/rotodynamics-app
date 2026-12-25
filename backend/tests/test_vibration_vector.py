@@ -253,3 +253,42 @@ class TestAPI:
     def test_health_endpoint(self):
         response = client.get("/health")
         assert response.status_code == 200
+
+
+class TestDetectionAndConvention:
+    """Peak / peak-to-peak / RMS selection and lead-phase convention."""
+
+    def _calc(self, **kw):
+        from app.modules.vibration_vector.engine import calculate
+        from app.modules.vibration_vector.models import VibrationInput
+        base = dict(frequency=60, frequency_unit="hz", unit_system="metric", source="velocity",
+                    amplitude=5.0, phase=30.0)
+        base.update(kw)
+        return calculate(VibrationInput(**base))
+
+    def test_defaults_unchanged(self):
+        r = self._calc()
+        assert r.velocity.unit == "mm/s pk"
+        assert r.displacement.unit == "µm p-p"
+
+    def test_rms_input_and_output(self):
+        pk = self._calc()
+        rms_in = self._calc(input_detection="rms", amplitude=5.0 / 2 ** 0.5)
+        assert rms_in.displacement.amplitude == pytest.approx(pk.displacement.amplitude, rel=1e-4)
+        out = self._calc(velocity_detection="rms", displacement_detection="pk", acceleration_detection="pp")
+        assert out.velocity.amplitude == pytest.approx(5.0 / 2 ** 0.5, rel=1e-4)
+        assert out.velocity.unit == "mm/s rms"
+        assert out.displacement.amplitude == pytest.approx(pk.displacement.amplitude / 2, rel=1e-4)
+        assert out.acceleration.amplitude == pytest.approx(pk.acceleration.amplitude * 2, rel=1e-4)
+        assert out.velocity_alt.unit == "IPS rms"
+
+    def test_lead_convention_reverses_shift(self):
+        lag = self._calc(source="displacement", phase=30.0)
+        lead = self._calc(source="displacement", phase=30.0, phase_convention="lead")
+        assert lag.velocity.phase == pytest.approx(300.0)
+        assert lead.velocity.phase == pytest.approx(120.0)
+        assert lead.acceleration.phase == pytest.approx(210.0)
+        assert lead.displacement.phase == pytest.approx(30.0)
+        zero = self._calc(source="velocity", phase=0.0, phase_convention="lead")
+        assert zero.velocity.phase == pytest.approx(0.0)
+        assert zero.displacement.phase == pytest.approx(270.0)

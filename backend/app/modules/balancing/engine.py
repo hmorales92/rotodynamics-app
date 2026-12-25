@@ -44,6 +44,14 @@ def _condition_index(rows: list[list[tuple[float, float]]], det_m: float) -> flo
     return det_m / norm_product
 
 
+def _trial_effect(cols: list[list[float]], a_mags: list[float]) -> list[float]:
+    """RMS over probes of each response column |C_:j| divided by the RMS of |A|."""
+    a_rms = (sum(x**2 for x in a_mags) / len(a_mags)) ** 0.5
+    if a_rms < 1e-12:
+        return [0.0 for _ in cols]
+    return [round((sum(x**2 for x in col) / len(col)) ** 0.5 / a_rms, 4) for col in cols]
+
+
 def _force(weight_grams: float, radius: float, rpm: float, k: int) -> float:
     return weight_grams * radius * (rpm / k) ** 2
 
@@ -212,6 +220,8 @@ def calculate_two_plane(inp: TwoPlaneInput) -> TwoPlaneResult:
         condition_index=round(cond, 4),
         weight_add_keep_trial_1=_pv(*polar_subtract(wa1_m, wa1_a, w1_m, w1_a)),
         weight_add_keep_trial_2=_pv(*polar_subtract(wa2_m, wa2_a, w2_m, w2_a)),
+        **dict(zip(("trial_effect_1", "trial_effect_2"),
+                   _trial_effect([[c11_m, c21_m], [c12_m, c22_m]], [a1_m, a2_m]))),
     )
 
 
@@ -382,6 +392,9 @@ def calculate_three_plane(inp: ThreePlaneInput) -> ThreePlaneResult:
         weight_add_keep_trial_1=_pv(*polar_subtract(wa1_m, wa1_a, w1_m, w1_a)),
         weight_add_keep_trial_2=_pv(*polar_subtract(wa2_m, wa2_a, w2_m, w2_a)),
         weight_add_keep_trial_3=_pv(*polar_subtract(wa3_m, wa3_a, w3_m, w3_a)),
+        **dict(zip(("trial_effect_1", "trial_effect_2", "trial_effect_3"),
+                   _trial_effect([[c11_m, c21_m, c31_m], [c12_m, c22_m, c32_m], [c13_m, c23_m, c33_m]],
+                                 [a1_m, a2_m, a3_m]))),
     )
 
 
