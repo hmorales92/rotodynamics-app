@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Web application converting Wilpat Inc. rotodynamics Excel spreadsheets into a full-stack app. Built in phases — each phase adds one calculation module reusing the shared architecture.
 
 **Implemented modules:**
-1. Vibration Vector Conversion (Hz/CPM domain, displacement/velocity/acceleration)
-2. Balancing 1 to 3 Planes (single/two/three-plane rotor balancing with polar vector math)
+1. Vibration Vector Conversion (Hz/CPM domain, displacement/velocity/acceleration, pk / p-p / RMS detection, lag or lead phase)
+2. Balancing: 1/2/3-plane sheets (polar vector math, as in Excel), a general influence-coefficient solver (N planes × M points, least squares, one-shot with known coefficients, verification/trim run), API 617/684 and ISO 21940-11 residual-unbalance tolerances and trial-weight size, weight splitting
 3. Coupling Draw-Torque & Thrust Load (shrink pressure/torque, tapered coupling draw, thrust bearing loading)
 
 ## Commands
@@ -55,9 +55,21 @@ Routers are registered in `app/main.py` under `/api/v1/<module>`. CORS origins i
 
 ### Frontend
 
-React 19 + TypeScript + Vite + Tailwind CSS v4 (via `@tailwindcss/vite` plugin). Vite proxies `/api` to `localhost:8000`.
+React 19 + TypeScript + Vite + Tailwind CSS v4 (via `@tailwindcss/vite` plugin).
 
-Calculations run **client-side** in `lib/<name>Engine.ts` (TypeScript mirror of the Python engine) for instant UI response. The backend serves as source of truth for validation and is not needed by the single-file build.
+### One calculation engine, two languages
+
+The app never calls the backend. **The TypeScript engines in `lib/<name>Engine.ts` are what users run** (also in the single-file build), and **the Python engines are the reference**: tests are written against Python (values from Excel or known-solution rotors), `scripts/export_engine_fixtures.py` exports Python inputs/outputs, and `engines.test.ts` requires the TypeScript engines to give the same numbers. CI runs both, so a change to one engine without the other fails. The FastAPI routers only expose the Python engines as an optional API (`/docs`); nothing in the frontend depends on it.
+
+When changing a calculation: change Python first, add/adjust pytest cases, regenerate fixtures, then mirror the change in TypeScript until `npm test` passes.
+
+### Language
+
+UI text is bilingual through `useT()` from `context/language.ts`: `t("texto en español", "English text")`. Spanish is the default; the ES | EN toggle in the header is saved in localStorage. Units are written as language-neutral symbols (in, lb, g, mm, kgf, mils p-p).
+
+### Saved jobs and reports
+
+`components/common/JobBar.tsx` + `lib/jobs.ts`: report details (equipment, plant, analyst, date, notes), saved jobs per calculator key in localStorage, JSON export/import, results CSV and a print-only report header. Any card that keeps its inputs in `usePersistentForm` can add it.
 
 Routing uses `HashRouter` (falls back to `MemoryRouter` when a browser blocks history on `file://`) so the single HTML file works when opened by double-click. Keep it that way: `BrowserRouter` breaks the single file.
 
@@ -75,6 +87,7 @@ Every module supports English and Metric. `UnitSystemContext` provides a global 
 1. Create `app/modules/<name>/` with `constants.py`, `models.py`, `engine.py`, `router.py`
 2. Register router in `main.py`: `app.include_router(router, prefix="/api/v1/<name>", tags=["<name>"])`
 3. Add tests in `tests/test_<name>.py`
+4. Add cases to `scripts/export_engine_fixtures.py` and regenerate the fixtures
 
 ### Frontend
 1. Create `components/<name>/` with page component(s)

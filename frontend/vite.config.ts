@@ -34,10 +34,5 @@ export default defineConfig(({ mode }) => {
       ...(single ? [viteSingleFile({ removeViteModuleLoader: true }), renameHtml('Rotodynamics.html')] : []),
     ],
     build: single ? { outDir: 'dist-single', emptyOutDir: true } : undefined,
-    server: {
-      proxy: {
-        '/api': 'http://localhost:8000',
-      },
-    },
   }
 })
